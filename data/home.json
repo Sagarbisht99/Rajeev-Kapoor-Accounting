@@ -1,0 +1,125 @@
+{
+  "stats": [
+    {
+      "value": "150+",
+      "target": "150",
+      "suffix": "+",
+      "label": "Websites Launched"
+    },
+    {
+      "value": "80+",
+      "target": "80",
+      "suffix": "+",
+      "label": "Google Business Profiles"
+    },
+    {
+      "value": "8+",
+      "target": "8",
+      "suffix": "+",
+      "label": "Years of Experience"
+    },
+    {
+      "value": "100",
+      "target": "100",
+      "suffix": "%",
+      "label": "Client-Focused Support"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What services does WebSetu provide?",
+      "answer": "WebSetu builds websites and helps businesses grow online. Our services include website design and development, e-commerce stores, Google My Business setup, local SEO, search engine optimisation, Google Ads, social media marketing, branding, website maintenance, mobile apps, and hosting and email setup."
+    },
+    {
+      "question": "How long does a website take?",
+      "answer": "A standard business website usually takes 2–4 weeks. E-commerce stores and custom web applications take 4–8 weeks depending on the number of pages, features and content readiness."
+    },
+    {
+      "question": "Do you set up Google My Business?",
+      "answer": "Yes. We create or claim your Google Business Profile, complete verification, optimise your categories, services, photos and description, and guide you on reviews and posts."
+    },
+    {
+      "question": "What is included in website maintenance?",
+      "answer": "Our maintenance plans cover hosting coordination, software updates, security checks, backups, uptime monitoring, small content changes and monthly reports."
+    },
+    {
+      "question": "Do you work with businesses outside Delhi?",
+      "answer": "Yes. We work with clients across India through calls, WhatsApp, email and shared preview links. Everything can be managed remotely."
+    },
+    {
+      "question": "How much does a website cost?",
+      "answer": "A business website starts at ₹14,999, an e-commerce store at ₹34,999, and custom projects are quoted after a scope discussion. We share a clear proposal before starting."
+    },
+    {
+      "question": "Will my website be mobile-friendly and SEO-ready?",
+      "answer": "Yes. Every website is built mobile-first with clean structure, fast loading, metadata, sitemap and analytics. Local SEO setup is available as an add-on."
+    },
+    {
+      "question": "Do you provide domain and hosting?",
+      "answer": "Yes. We can register your domain, set up business email and manage hosting, or work with your existing provider."
+    },
+    {
+      "question": "How do I get started?",
+      "answer": "Fill out the contact form, call us or send a WhatsApp message. We will schedule a short discovery call, understand your requirements and share a proposal with timeline and pricing."
+    }
+  ],
+  "process": [
+    {
+      "image": "/images/websetu/process-discovery.jpg",
+      "title": "Discovery & Strategy",
+      "text": "We understand your business, audience, services and goals, then map the pages, features and content your website needs."
+    },
+    {
+      "image": "/images/websetu/process-design.jpg",
+      "title": "Design & Content",
+      "text": "You review a design tailored to your brand, along with page structure and copy direction, before development begins."
+    },
+    {
+      "image": "/images/websetu/process-development.jpg",
+      "title": "Development & Testing",
+      "text": "We build a fast, responsive website, connect forms and integrations, and test it across devices and browsers."
+    },
+    {
+      "image": "/images/websetu/process-launch.jpg",
+      "title": "Launch & Optimisation",
+      "text": "We connect your domain, set up analytics, submit your sitemap and make sure everything is ready to go live."
+    },
+    {
+      "image": "/images/websetu/process-support.jpg",
+      "title": "Support & Growth",
+      "text": "After launch we handle updates, backups and security, and can help with SEO, Google Business Profile and ads."
+    }
+  ],
+  "offer": {
+    "headline": "Free Website & GMB Audit",
+    "title": "Is Your Website Bringing You Customers?",
+    "description": "Get a free 15-point audit of your website speed, mobile experience, SEO and Google Business Profile. We'll show you exactly what to fix.",
+    "services": [
+      {
+        "title": "Website Design & Development",
+        "link": "services/website-design-development"
+      },
+      {
+        "title": "Google My Business Setup",
+        "link": "services"
+      },
+      {
+        "title": "Local SEO",
+        "link": "services"
+      },
+      {
+        "title": "E-Commerce Websites",
+        "link": "services"
+      },
+      {
+        "title": "Google Ads Management",
+        "link": "services/google-ads-management"
+      },
+      {
+        "title": "Website Maintenance",
+        "link": "services"
+      }
+    ],
+    "image": "/images/websetu/offer-audit.jpg"
+  }
+}

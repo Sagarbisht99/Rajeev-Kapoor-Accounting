@@ -1,0 +1,819 @@
+{
+  "identity": {
+    "siteName": "WebSetu",
+    "legalName": "WebSetu Digital Solutions",
+    "logo": "/logo-horizontal.png",
+    "tagline": "Web development & digital growth for businesses across India.",
+    "phone": "+91 82873 25773",
+    "phoneLink": "tel:+918287325773",
+    "whatsapp": "918287325773",
+    "email": "sagarbishtz589@gmail.com",
+    "address": "A-142, New Ashok Nagar, Vasundhara Enclave, PO: Vasundhara, Delhi – 110096, India",
+    "copyright": "WebSetu. All rights reserved.",
+    "siteUrl": "https://websetu.live"
+  },
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/websetu",
+      "icon": "fa-brands fa-linkedin-in",
+      "header": false
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About Us",
+      "href": "/about"
+    },
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing"
+    },
+    {
+      "label": "Blogs",
+      "href": "/blogs"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "ticker": [
+    {
+      "label": "Web Development",
+      "href": "/services/website-design-development"
+    },
+    {
+      "label": "App Development",
+      "href": "/services/mobile-app-development"
+    },
+    {
+      "label": "Custom CRM",
+      "href": "/services/custom-crm"
+    },
+    {
+      "label": "UI/UX Design",
+      "href": "/services/ui-ux-design"
+    },
+    {
+      "label": "Google Ads",
+      "href": "/services/google-ads-management"
+    },
+    {
+      "label": "GST Number Registration",
+      "href": "/services/gst-number-registration"
+    },
+    {
+      "label": "Our Services",
+      "href": "/services"
+    },
+    {
+      "label": "Get a Quote",
+      "href": "/contact",
+      "lead": true
+    }
+  ],
+  "offerStrip": {
+    "left": "WebSetu updates",
+    "right": "Explore 6 growth services inside"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Web Development & Digital Growth Agency serving businesses across India",
+      "title": "Websites That Look Great, Load Fast & Bring Real Customers",
+      "subtitleStrong": "Your Business. Our Design. Measurable Growth.",
+      "subtitle": "WebSetu is a web development and digital growth agency building high-converting websites and Google Business Profiles for startups, local businesses and growing brands across India.",
+      "primaryCta": {
+        "label": "Explore Our Services",
+        "href": "/services"
+      },
+      "secondaryCta": {
+        "label": "Get a Free Website Audit",
+        "href": "/contact",
+        "lead": true
+      }
+    },
+    "about": {
+      "eyebrow": "About WebSetu",
+      "title": "About WebSetu – Your Web Development & Digital Growth Partner",
+      "paragraphs": [
+        "WebSetu is a web development and digital growth agency helping businesses build a strong, professional presence online.",
+        "We design and develop fast, mobile-friendly websites, set up and optimise Google Business Profiles, and support businesses with SEO, Google Ads, social media and ongoing maintenance.",
+        "From a first website for a local business to an e-commerce store or a custom web application, we handle strategy, design, development, content, launch and support under one roof.",
+        "Our approach is simple: understand your customers, build a website that earns trust, and measure every step so you know what is working."
+      ],
+      "cta": {
+        "label": "Talk to a Web Consultant",
+        "href": "/contact",
+        "lead": true
+      },
+      "points": [
+        {
+          "icon": "fa-layer-group",
+          "pos": "left-1/2 top-[3%] -translate-x-1/2",
+          "title": "One Team",
+          "text": "Design, development & growth"
+        },
+        {
+          "icon": "fa-map-location-dot",
+          "pos": "left-0 top-[27%] -translate-y-1/2",
+          "title": "Pan-India",
+          "text": "Remote-friendly delivery"
+        },
+        {
+          "icon": "fa-lightbulb",
+          "pos": "right-0 top-[27%] -translate-y-1/2",
+          "title": "Practical Strategy",
+          "text": "Focused on real customers"
+        },
+        {
+          "icon": "fa-list-check",
+          "pos": "left-0 top-[73%] -translate-y-1/2",
+          "title": "Structured Delivery",
+          "text": "Clear timelines and updates"
+        },
+        {
+          "icon": "fa-arrow-trend-up",
+          "pos": "left-1/2 bottom-[3%] -translate-x-1/2",
+          "title": "Built to Grow",
+          "text": "From first site to scale"
+        },
+        {
+          "icon": "fa-comments",
+          "pos": "right-0 top-[73%] -translate-y-1/2",
+          "title": "Transparent",
+          "text": "Clear scope and pricing"
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why WebSetu",
+      "title": "Why Choose WebSetu?",
+      "intro": "A practical, transparent and results-focused way to build and grow your business online.",
+      "cards": [
+        {
+          "icon": "fa-layer-group",
+          "title": "Websites Built Around Your Business",
+          "text": "Every website starts with your customers, services and goals — not a recycled template."
+        },
+        {
+          "icon": "fa-map-location-dot",
+          "title": "Google My Business Expertise",
+          "text": "We set up, verify and optimise your Google Business Profile so local customers can find and contact you."
+        },
+        {
+          "icon": "fa-lightbulb",
+          "title": "Mobile-First, Fast-Loading Design",
+          "text": "Your site is designed for phones first, optimised for speed and built to turn visitors into enquiries."
+        },
+        {
+          "icon": "fa-list-check",
+          "title": "Transparent Pricing & Timelines",
+          "text": "Clear scope, fixed milestones and no surprise invoices. You always know what is included."
+        },
+        {
+          "icon": "fa-arrow-trend-up",
+          "title": "SEO & Analytics From Day One",
+          "text": "Clean structure, local SEO basics and analytics setup so your website can be found and measured."
+        },
+        {
+          "icon": "fa-comments",
+          "title": "Support After Launch",
+          "text": "Hosting, updates, backups, security and content changes — we stay with you after go-live."
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "Our Services",
+      "title": "Web Development & Digital Growth Services",
+      "intro": "From high-converting websites and e-commerce stores to Google My Business, SEO, ads and ongoing support — everything you need to grow online.",
+      "cta": "View All Services"
+    },
+    "industries": {
+      "eyebrow": "Industries We Serve",
+      "title": "Businesses We Help Grow Online",
+      "intro": "Our websites and digital growth services are built for businesses across sectors, including:",
+      "items": [
+        {
+          "name": "Startups & New Businesses",
+          "icon": "fa-rocket"
+        },
+        {
+          "name": "Local Service Businesses",
+          "icon": "fa-store"
+        },
+        {
+          "name": "Clinics & Healthcare",
+          "icon": "fa-heart-pulse"
+        },
+        {
+          "name": "Restaurants & Cafés",
+          "icon": "fa-utensils"
+        },
+        {
+          "name": "Real Estate Businesses",
+          "icon": "fa-building"
+        },
+        {
+          "name": "E-Commerce Brands",
+          "icon": "fa-cart-shopping"
+        },
+        {
+          "name": "Education & Coaching",
+          "icon": "fa-graduation-cap"
+        },
+        {
+          "name": "Fitness & Wellness",
+          "icon": "fa-dumbbell"
+        },
+        {
+          "name": "Salons & Spas",
+          "icon": "fa-scissors"
+        },
+        {
+          "name": "Professional Services",
+          "icon": "fa-user-tie"
+        },
+        {
+          "name": "Manufacturing & B2B",
+          "icon": "fa-industry"
+        },
+        {
+          "name": "NGOs & Non-Profit Organisations",
+          "icon": "fa-hands-holding"
+        },
+        {
+          "name": "Hospitality & Tourism",
+          "icon": "fa-hotel"
+        }
+      ]
+    },
+    "panIndia": {
+      "eyebrow": "Serving Businesses Across India",
+      "title": "Web Development & Digital Growth, Wherever You Are",
+      "paragraphs": [
+        "WebSetu works with businesses across India through online consultations, shared design previews and remote project coordination.",
+        "Whether your business is located in Delhi, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, Ahmedabad, Kolkata, Indore or any other city, you can build and grow your website without visiting an office.",
+        "Our goal is to make professional web development and digital marketing accessible, transparent and easy to manage for every business."
+      ],
+      "cta": {
+        "label": "Talk to a Web Consultant",
+        "href": "/contact",
+        "lead": true
+      },
+      "cities": [
+        "Delhi",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Pune",
+        "Chennai",
+        "Ahmedabad",
+        "Kolkata",
+        "Indore"
+      ],
+      "stats": [
+        {
+          "value": "Online",
+          "label": "Consultations"
+        },
+        {
+          "value": "Live",
+          "label": "Design Previews"
+        },
+        {
+          "value": "Remote",
+          "label": "Coordination"
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "Our Process",
+      "title": "A Simple, Transparent Way to Build Your Website",
+      "intro": "From the first call to launch and beyond, our process keeps you clear on what is happening, what is needed from you and what comes next."
+    },
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "title": "What Our Clients Say About Us",
+      "intro": "Real stories from business owners who now have a website and online presence they are proud of."
+    },
+    "blogs": {
+      "eyebrow": "News & Blogs",
+      "title": "Explore Our Blogs",
+      "cta": "View All Blogs"
+    },
+    "faq": {
+      "eyebrow": "Frequently Asked Questions",
+      "title": "Have questions in mind? Find answers here..."
+    },
+    "contact": {
+      "eyebrow": "Get Started",
+      "title": "Let's Build a Website That Grows Your Business",
+      "intro": "Focus on Running Your Business. Let Us Build Your Online Presence.",
+      "text": "From a first business website to an e-commerce store, Google Business Profile, SEO or ongoing maintenance, WebSetu provides practical digital services to help you attract and convert more customers. Connect with our team today to discuss your requirements.",
+      "speakTitle": "Speak With Our Team",
+      "speakText": "Share your requirement and we will guide you on the right service, timeline and budget. You can reach us by phone, email or WhatsApp. WebSetu is operated by WebSetu Digital Solutions.",
+      "whyTitle": "Why choose WebSetu?",
+      "whyItems": [
+        "Websites, GMB, SEO and ads under one roof",
+        "Pan-India remote delivery",
+        "Transparent scope and fixed quotes",
+        "Support after launch"
+      ],
+      "formTitle": "Request a Free Consultation",
+      "formIntro": "Fill out the form and our team will respond within one business day."
+    }
+  },
+  "aboutPage": {
+    "hero": {
+      "eyebrow": "About WebSetu",
+      "title": "Web Development & Digital Growth Agency for India's Ambitious Businesses",
+      "intro": "WebSetu is a web development and digital growth agency serving businesses across India. We help startups, local businesses, e-commerce brands and established companies build fast, professional websites and a stronger presence on Google.",
+      "primaryCta": {
+        "label": "Explore Our Services",
+        "href": "/services"
+      },
+      "secondaryCta": {
+        "label": "Talk to a Web Consultant",
+        "href": "/contact",
+        "lead": true
+      },
+      "badges": [
+        {
+          "icon": "fa-layer-group",
+          "title": "One Team",
+          "text": "Design & development"
+        },
+        {
+          "icon": "fa-map-location-dot",
+          "title": "Pan-India",
+          "text": "Remote delivery"
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "12+ Services",
+          "text": "Digital growth"
+        },
+        {
+          "icon": "fa-users",
+          "title": "150+ Clients",
+          "text": "Businesses served"
+        },
+        {
+          "icon": "fa-comments",
+          "title": "Transparent",
+          "text": "Clear scope"
+        }
+      ]
+    },
+    "story": {
+      "eyebrow": "Our Story",
+      "title": "Making Great Websites & Online Growth Accessible",
+      "paragraphs": [
+        "Businesses often juggle designers, developers, marketers and IT support across different providers. This can lead to duplicated effort, missed timelines and a confusing final result.",
+        "WebSetu was built to simplify this. We bring website strategy, design, development, Google Business setup, SEO, paid ads and ongoing maintenance under one roof so you can discuss your requirement and track the work in one place.",
+        "From a first website for a local business to an e-commerce store or a custom web application, we help businesses build an online presence that looks credible, loads fast and brings in customers."
+      ],
+      "whoTitle": "Who We Work With",
+      "whoIntro": "Businesses at every stage",
+      "clientTypes": [
+        "Startups & New Businesses",
+        "Local Service Businesses",
+        "Clinics & Healthcare",
+        "Restaurants & Cafés",
+        "Real Estate Businesses",
+        "E-Commerce Brands",
+        "Coaches & Educators",
+        "Fitness & Wellness",
+        "Salons & Spas",
+        "Professional Service Firms",
+        "Manufacturers & B2B Companies",
+        "NGOs & Non-Profit Organisations"
+      ],
+      "whoNote": "Every project is shaped around your customers, your services and the results you want online."
+    },
+    "whatWeDo": {
+      "eyebrow": "What We Do",
+      "title": "Web Development & Digital Growth Under One Roof",
+      "intro": "Our services cover everything a business needs to build, launch and grow a strong online presence.",
+      "groups": [
+        {
+          "icon": "fa-pen-ruler",
+          "title": "Website Design",
+          "text": "Strategy-led design, wireframes and responsive layouts that reflect your brand and make it easy for customers to take action."
+        },
+        {
+          "icon": "fa-code",
+          "title": "Web Development",
+          "text": "Fast, secure, mobile-first websites and custom web applications built with clean, maintainable code."
+        },
+        {
+          "icon": "fa-cart-shopping",
+          "title": "E-Commerce",
+          "text": "Online stores with product management, payments, shipping and order workflows set up end to end."
+        },
+        {
+          "icon": "fa-map-location-dot",
+          "title": "Google My Business & Local SEO",
+          "text": "Profile setup, verification, optimisation and local search improvements that help nearby customers find you."
+        },
+        {
+          "icon": "fa-chart-line",
+          "title": "SEO, Ads & Social",
+          "text": "Search engine optimisation, Google Ads, social media and content support to bring qualified traffic."
+        },
+        {
+          "icon": "fa-headset",
+          "title": "Maintenance & Support",
+          "text": "Hosting, backups, security, updates and ongoing improvements so your website keeps performing."
+        }
+      ],
+      "cta": "View All 12 Service Categories"
+    },
+    "approach": {
+      "title": "Our Service Approach",
+      "intro": "We keep our service descriptions clear and focused on the work involved, so you understand exactly what assistance you are receiving.",
+      "rows": [
+        [
+          "Web Design & Development Agency",
+          "A single team for strategy, design, development, launch and support."
+        ],
+        [
+          "Business Website Projects",
+          "Websites for local businesses, startups, clinics, restaurants, real estate and professional firms."
+        ],
+        [
+          "E-Commerce Stores",
+          "Product catalogues, payments, shipping and order management for online sellers."
+        ],
+        [
+          "Google My Business Setup",
+          "Profile creation, verification, categories, photos and review guidance for local visibility."
+        ],
+        [
+          "SEO & Google Ads",
+          "On-page SEO, local SEO, landing pages and paid campaigns focused on qualified leads."
+        ],
+        [
+          "Website Maintenance",
+          "Hosting coordination, backups, security updates and content changes on monthly plans."
+        ],
+        [
+          "Branding & Content",
+          "Logo direction, visual assets, website copy and social creatives that stay consistent."
+        ]
+      ]
+    },
+    "industries": {
+      "eyebrow": "Industries We Serve",
+      "title": "Businesses We Help Grow Online",
+      "intro": "Our services are designed for businesses across various sectors. Each project is shaped around your customers, your services and the results you want online.",
+      "items": [
+        "Startups & New Businesses",
+        "Local Service Businesses",
+        "Clinics & Healthcare",
+        "Restaurants & Cafés",
+        "Real Estate Businesses",
+        "E-Commerce Brands",
+        "Education & Coaching",
+        "Fitness & Wellness",
+        "Salons & Spas",
+        "Professional Services",
+        "Manufacturing & B2B",
+        "NGOs & Non-Profits",
+        "Hospitality & Tourism"
+      ]
+    },
+    "cta": {
+      "title": "Ready to Build or Improve Your Website?",
+      "text": "Share your requirement and our team will guide you on the right service, timeline and budget.",
+      "primary": {
+        "label": "Book a Free Consultation",
+        "href": "/contact",
+        "lead": true
+      },
+      "whatsapp": "WhatsApp Us"
+    },
+    "stats": [
+      {
+        "icon": "fa-solid fa-star",
+        "target": "8",
+        "suffix": "+",
+        "value": "8+",
+        "label": "Years of Experience"
+      },
+      {
+        "icon": "fa-solid fa-laptop-code",
+        "target": "150",
+        "suffix": "+",
+        "value": "150+",
+        "label": "Websites Launched"
+      },
+      {
+        "icon": "fa-solid fa-layer-group",
+        "target": "12",
+        "suffix": "+",
+        "value": "12+",
+        "label": "Service Categories"
+      },
+      {
+        "icon": "fa-solid fa-headset",
+        "target": "100",
+        "suffix": "%",
+        "value": "100%",
+        "label": "Client-Focused Support"
+      }
+    ]
+  },
+  "servicesPage": {
+    "hero": {
+      "eyebrow": "Our Services",
+      "title": "Web Development & Digital Growth Services",
+      "intro": "WebSetu provides website design, development, e-commerce, Google My Business, SEO, Google Ads, social media, branding, maintenance and hosting services to businesses across India. Explore our 12 service categories and choose what your business needs next.",
+      "primaryCta": {
+        "label": "Book Your Free Consultation",
+        "href": "/contact",
+        "lead": true
+      },
+      "whatsapp": "Whatsapp us",
+      "badges": [
+        {
+          "icon": "fa-layer-group",
+          "label": "12 Services",
+          "pos": "top-2 left-0",
+          "color": "text-accent"
+        },
+        {
+          "icon": "fa-map-location-dot",
+          "label": "Pan-India",
+          "pos": "bottom-3 left-1",
+          "color": "text-accentdark"
+        },
+        {
+          "icon": "fa-comments",
+          "label": "Transparent Scope",
+          "pos": "top-3 right-0",
+          "color": "text-accent"
+        },
+        {
+          "icon": "fa-calendar-check",
+          "label": "On-Time Delivery",
+          "pos": "bottom-4 right-0",
+          "color": "text-accentdark"
+        }
+      ]
+    },
+    "featured": {
+      "eyebrow": "Featured Service",
+      "title": "One Team for Your Website & Online Growth",
+      "trusted": "Trusted by 150+ businesses across India",
+      "primaryCta": "View Full Details",
+      "secondaryCta": "Book Free Consultation"
+    },
+    "all": {
+      "eyebrow": "Our Services",
+      "title": "Web Development & Digital Growth Services",
+      "intro": "Practical, transparent digital services for startups, local businesses and growing companies across India."
+    }
+  },
+  "contactPage": {
+    "hero": {
+      "title": "Let's Discuss Your Website & Growth Requirements",
+      "intro": "Our team is ready to understand your business and guide you on the right website, Google My Business, SEO or digital marketing support. WebSetu is operated by WebSetu Digital Solutions.",
+      "cta": "Book a Free Consultation",
+      "image": "/images/websetu/contact-team.jpg",
+      "stats": [
+        {
+          "icon": "fa-globe",
+          "value": "150+",
+          "label": "Websites Launched"
+        },
+        {
+          "icon": "fa-clock",
+          "value": "8+ Years",
+          "label": "Experience"
+        },
+        {
+          "icon": "fa-users",
+          "value": "24×7",
+          "label": "Customer Support"
+        }
+      ],
+      "cards": [
+        {
+          "icon": "fa-phone",
+          "color": "bg-orange-50 text-accent",
+          "title": "Call Us",
+          "value": "+91 82873 25773",
+          "note": "Mon - Sat 10:00AM - 06:00PM"
+        },
+        {
+          "icon": "fa-envelope",
+          "color": "bg-amber-50 text-amber-700",
+          "title": "Email Us",
+          "value": "sagarbishtz589@gmail.com",
+          "note": "We reply within 24 hours"
+        },
+        {
+          "icon": "fa-calendar-check",
+          "color": "bg-stone-100 text-navy",
+          "title": "Schedule Consultation",
+          "value": "Book a free consultation with our experts",
+          "note": "BOOK NOW →"
+        }
+      ]
+    },
+    "form": {
+      "title": "Tell Us About Your Project",
+      "intro": "From a new website and e-commerce store to Google My Business, SEO or maintenance, we support a wide range of digital requirements. Share your details and our team will guide you on the right service, timeline and budget.",
+      "whyTitle": "Why Businesses Contact Us",
+      "whyItems": [
+        {
+          "icon": "fa-pen-ruler",
+          "color": "bg-orange-50 text-accent",
+          "title": "Website Design",
+          "text": "New websites, redesigns and landing pages built around your customers."
+        },
+        {
+          "icon": "fa-code",
+          "color": "bg-amber-50 text-amber-700",
+          "title": "Web Development",
+          "text": "Fast, secure, mobile-first builds and custom web applications."
+        },
+        {
+          "icon": "fa-map-location-dot",
+          "color": "bg-orange-100 text-orange-700",
+          "title": "Google My Business",
+          "text": "Profile setup, verification, optimisation and local visibility."
+        },
+        {
+          "icon": "fa-chart-line",
+          "color": "bg-stone-100 text-navy",
+          "title": "SEO & Ads",
+          "text": "Search, local SEO and paid campaigns focused on qualified leads."
+        },
+        {
+          "icon": "fa-headset",
+          "color": "bg-orange-50 text-accentdark",
+          "title": "Maintenance & Support",
+          "text": "Hosting, backups, security and ongoing website improvements."
+        }
+      ]
+    },
+    "details": {
+      "title": "Our Contact Details",
+      "addressLabel": "Address",
+      "phoneLabel": "Call us",
+      "emailLabel": "Email us",
+      "mapUrl": "https://www.google.com/maps?q=A-142%2C%20New%20Ashok%20Nagar%2C%20Vasundhara%20Enclave%2C%20Delhi%20110096%2C%20India&output=embed"
+    }
+  },
+  "faqPage": {
+    "eyebrow": "Frequently Asked Questions",
+    "title": "Have questions in mind? Find answers here...",
+    "intro": "Common questions about our web development, Google My Business, SEO and digital marketing services.",
+    "footer": "Still have a question?",
+    "footerCta": "Contact us",
+    "footerSuffix": "."
+  },
+  "sitemapPage": {
+    "eyebrow": "Navigate",
+    "title": "Sitemap",
+    "intro": "Every page of our website, in one place.",
+    "sections": {
+      "Main Pages": [
+        [
+          "Home",
+          "/"
+        ],
+        [
+          "About Us",
+          "/about"
+        ],
+        [
+          "Our Services",
+          "/services"
+        ],
+        [
+          "Pricing",
+          "/pricing"
+        ],
+        [
+          "Contact Us",
+          "/contact"
+        ],
+        [
+          "News & Blogs",
+          "/blogs"
+        ],
+        [
+          "FAQ",
+          "/faq"
+        ]
+      ],
+      "Company": [
+        [
+          "Who We Serve",
+          "/#industries"
+        ],
+        [
+          "Our Process",
+          "/#process"
+        ],
+        [
+          "Benefits",
+          "/#why-choose"
+        ],
+        [
+          "Testimonials",
+          "/#testimonials"
+        ]
+      ],
+      "Legal & Help": [
+        [
+          "FAQ",
+          "/faq"
+        ],
+        [
+          "Sitemap",
+          "/sitemap"
+        ],
+        [
+          "Terms & Conditions",
+          "/terms"
+        ],
+        [
+          "Privacy Policy",
+          "/privacy"
+        ],
+        [
+          "Disclaimer",
+          "/disclaimer"
+        ],
+        [
+          "Cookies",
+          "/cookies"
+        ],
+        [
+          "User Data Privacy",
+          "/user-data-privacy"
+        ],
+        [
+          "Refund & Cancellation Policy",
+          "/refund-cancellation"
+        ]
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for is not available. Browse our services or head back to the homepage.",
+    "cta": "Back to Home",
+    "serviceTitle": "Service not found",
+    "serviceText": "The service you are looking for is not available. Browse all of our web development and digital growth services instead.",
+    "serviceCta": "View all services",
+    "blogTitle": "Article not found",
+    "blogText": "This article is no longer available. Browse all of our latest insights instead.",
+    "blogCta": "Back to Blogs"
+  },
+  "search": {
+    "title": "Search results",
+    "placeholder": "Search services, website design, Google My Business…",
+    "button": "Search",
+    "emptyPrompt": "Enter a keyword to search our services and articles.",
+    "noResults": "No results for",
+    "noResultsSuffix": "Try a different keyword or",
+    "askTeam": "ask our team",
+    "resultSuffix": "result(s) for",
+    "serviceType": "Service",
+    "articleType": "Article"
+  },
+  "forms": {
+    "name": "Full Name",
+    "email": "Business Email",
+    "number": "Phone Number",
+    "state": "State",
+    "service": "Service",
+    "namePlaceholder": "Enter your full name",
+    "emailPlaceholder": "Enter your business email",
+    "numberPlaceholder": "Enter your phone number",
+    "statePlaceholder": "Enter your state",
+    "servicePlaceholder": "e.g. Website Design, Google My Business",
+    "submit": "Submit Your Inquiry",
+    "sending": "Sending your request…",
+    "successTitle": "Enquiry received!",
+    "successText": "Our team will call you within one business day.",
+    "again": "Submit another inquiry",
+    "requiredError": "Please correct the highlighted fields and try again.",
+    "genericError": "Something went wrong. Please try again.",
+    "networkError": "Could not reach the server. Please try again."
+  }
+}

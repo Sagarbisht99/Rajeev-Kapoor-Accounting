@@ -1,0 +1,92 @@
+/* ==========================================================================
+   BASE — element defaults, global scroll behaviour, accessibility
+   ========================================================================== */
+
+body {
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    padding-bottom: var(--ticker-height);        /* room for the fixed ticker */
+}
+
+html {
+    scroll-padding-top: var(--scroll-padding);   /* anchors clear the fixed header */
+    scrollbar-width: thin;                       /* Firefox */
+    scrollbar-color: var(--color-accent) var(--color-slate-50);
+}
+
+/* Browser scrollbar (WebKit) */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--color-slate-50); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-accent-light), var(--color-accent));
+    background-clip: padding-box;
+    border: 2px solid var(--color-slate-50);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--color-accent), var(--color-accent-dark));
+    background-clip: padding-box;
+}
+::-webkit-scrollbar-corner { background: var(--color-slate-50); }
+
+/* Smooth focus rings for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Native <details> FAQ items */
+details > summary::-webkit-details-marker { display: none; }
+details {
+    transition: box-shadow var(--duration-base) ease, border-color var(--duration-base) ease;
+}
+details[open] {
+    box-shadow: 0 10px 25px -15px rgba(36, 26, 18, .3);
+    border-color: var(--color-accent-light);
+}
+
+/* Tailwind v4 defaults borders to currentColor; the original site relied on
+   Tailwind v3's neutral-200 default border colour. */
+@layer base {
+    *,
+    ::before,
+    ::after {
+        border-color: var(--color-slate-200);
+    }
+}
+
+/* Respect reduced-motion preferences — applies to every animated partial. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .js .reveal { opacity: 1 !important; translate: 0 0 !important; }
+    .btn-shine::after,
+    .process-arrow i,
+    .float-soft,
+    .wa-pulse,
+    .bottom-ticker-track,
+    .orbit-ring,
+    .orbit-core,
+    .orbit-card,
+    .orbit-track,
+    .orbit-item-upright,
+    .orbit-arm,
+    .orbit-line,
+    .orbit-dashes,
+    .orbit-comets,
+    .orbit-hub-pulse,
+    .orbit-hub-ring,
+    .orbit-dashed-ring,
+    .orbit-ripple,
+    .hang-swing,
+    .hang-badge,
+    .ai-bob,
+    .ca-dot { animation: none !important; }
+}

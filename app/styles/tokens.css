@@ -1,0 +1,61 @@
+/* ==========================================================================
+   DESIGN TOKENS — WebSetu
+   Warm-orange 60-30-10 palette built around the logo orange, light mode only.
+   60% warm cream/white · 30% espresso · 10% logo orange
+   Change here, not in component files.
+   ========================================================================== */
+:root {
+    /* ---- 10% accent: logo orange ---- */
+    --color-accent: #F26A0A;
+    --color-accent-light: #FF8A3D;
+    --color-accent-dark: #D95600;
+    --color-orange-50: #FFF4EA;
+    --color-orange-100: #FFE7D1;
+    --color-orange-200: #FFD1AC;
+
+    /* ---- 30% secondary: warm espresso ---- */
+    --color-navy: #241A12;
+
+    /* ---- 60% base: warm cream + white + warm neutrals ---- */
+    --color-white: #FFFFFF;
+    --color-cream: #FFF9F3;
+    --color-warm-50: #FAF5EF;
+    --color-warm-100: #F3EBE1;
+    --color-line: #EFE2D5;
+    --color-rose-100: #FFE4CC;
+    --color-rose: #FFB27D;
+    --color-slate-50: #FAF5EF;
+    --color-slate-100: #F5EDE4;
+    --color-slate-200: #EADCCF;
+    --color-slate-400: #B09C8B;
+    --color-slate-500: #8A7565;
+    --color-slate-600: #665344;
+    --color-slate-800: #33261D;
+    --color-slate-900: #241A12;
+    --color-ink: #4C3B2F;
+
+    /* Layout measurements */
+    --offer-strip-height: 42px;             /* dynamic header offers strip */
+    --header-offset: calc(116px + var(--offer-strip-height));
+    --ticker-height: 48px;                  /* fixed bottom ticker */
+    --scroll-padding: calc(var(--header-offset) + 4px);
+
+    /* Stacking order — keeps overlays predictable */
+    --z-ticker: 40;
+    --z-header: 50;
+    --z-offer-popup: 122;
+    --z-dropdown: 60;
+    --z-chat: 60;
+    --z-progress: 90;
+    --z-chat-fullscreen: 130;
+
+    /* Motion */
+    --ease-out: cubic-bezier(.22, .75, .25, 1);
+    --ease-spring: cubic-bezier(.2, .8, .2, 1);
+    --duration-fast: .18s;
+    --duration-base: .3s;
+    --duration-slow: .7s;
+
+    /* Enforce light mode */
+    color-scheme: light;
+}

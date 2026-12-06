@@ -1,0 +1,314 @@
+/* ==========================================================================
+   HEADER — fixed navbar, progress bar, active states, hanging badge
+   ========================================================================== */
+
+.glass {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, .85);
+}
+
+/* Reserves exactly the height of the fixed header (topbar + nav) so page
+   content — including breadcrumbs — never starts underneath it. */
+.header-spacer { height: var(--header-offset); }
+
+/* Scroll progress indicator */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    z-index: var(--z-progress);
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--color-accent-light), var(--color-accent) 60%, var(--color-navy));
+    box-shadow: 0 1px 6px rgba(242, 106, 10, .45);
+    transition: width .1s linear;
+}
+
+/* Navbar gains presence after the page scrolls (body.is-scrolled from JS) */
+nav.glass {
+    transition: box-shadow var(--duration-base) ease, background-color var(--duration-base) ease;
+}
+body.is-scrolled nav.glass {
+    background: rgba(255, 255, 255, .95);
+    box-shadow: 0 12px 30px -20px rgba(36, 26, 18, .45);
+}
+
+/* Links + animated underline. Active route is marked with .is-active. */
+.nav-link { position: relative; }
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent);
+    border-radius: 2px;
+    transition: width var(--duration-base) ease;
+}
+.nav-link:hover::after { width: 100%; }
+.nav-link.is-active { color: var(--color-accent); font-weight: 700; }
+.nav-link.is-active::after { width: 100%; height: 3px; }
+
+/* Hanging, swinging guidance badge under the desktop CTA */
+@keyframes hangSwing {
+    0%, 100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(6deg); }
+}
+.hang-swing {
+    transform-origin: top center;
+    animation: hangSwing 3.2s ease-in-out infinite;
+}
+.hang-swing:hover { animation-play-state: paused; }
+
+@keyframes hangGlow {
+    0%, 100% { box-shadow: 0 8px 22px -8px rgba(242, 106, 10, .75), 0 0 0 0 rgba(242, 106, 10, .35); }
+    50%      { box-shadow: 0 10px 26px -8px rgba(242, 106, 10, .9), 0 0 0 10px rgba(242, 106, 10, 0); }
+}
+.hang-badge { animation: hangGlow 2.6s ease-out infinite; }
+
+/* ==========================================================================
+   MOBILE NAV — hamburger menu + services sub-list
+   The menu lives inside the fixed header, so it owns its own bounded
+   scrollport; the page behind it is frozen by JS adding .mobile-menu-open.
+   ========================================================================== */
+
+body.mobile-menu-open {
+    /* position:fixed is required for iOS Safari: overflow:hidden alone still
+       lets the page rubber-band under the open menu. */
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+#mobile-menu {
+    /* Keep the last link clear of the bottom ticker. */
+    max-height: calc(100vh - var(--header-offset) - var(--ticker-height));
+    max-height: calc(100dvh - var(--header-offset) - var(--ticker-height));
+}
+
+#mobile-services:not(.hidden) {
+    display: block;
+    max-height: 52vh;                    /* fallback */
+    max-height: min(52dvh, 480px);
+    overflow-y: scroll;                  /* always show the track: it is a hint */
+    padding-right: 4px;
+}
+
+/* Active route inside the hamburger menu */
+.mobile-nav-link.is-active {
+    color: var(--color-accent);
+    font-weight: 700;
+    background: var(--color-orange-50);
+}
+
+/* ==========================================================================
+   BOTTOM TICKER — fixed marquee strip
+   ========================================================================== */
+
+@keyframes marqueeSlide {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+
+.bottom-ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-ticker);
+    overflow: hidden;
+    background: var(--color-navy);
+    border-top: 3px solid var(--color-accent);
+}
+
+.bottom-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeSlide 55s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+.bottom-ticker-track:hover { animation-play-state: paused; }
+
+.ticker-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+.bottom-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-white);
+    white-space: nowrap;
+    padding: 11px 0 11px 18px;
+}
+.bottom-ticker-item::after {
+    content: "|";
+    color: var(--color-accent);
+    margin-left: 18px;
+}
+.bottom-ticker-item a { transition: color .25s ease; }
+.bottom-ticker-item a:hover { color: var(--color-accent-light); }
+
+/* ==========================================================================
+   HEADER OFFERS STRIP — filled, clickable announcement bar above the topbar
+   ========================================================================== */
+
+.offer-strip {
+    position: relative;
+    width: 100%;
+    height: var(--offer-strip-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid var(--color-accent);
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--color-white);
+    background:
+        radial-gradient(circle at 12% 50%, rgba(242, 106, 10, .22), transparent 28%),
+        radial-gradient(circle at 88% 50%, rgba(242, 106, 10, .16), transparent 26%),
+        linear-gradient(100deg, var(--color-navy) 0%, #2B1D12 50%, #3A2818 100%);
+}
+
+.offer-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 25%, rgba(242, 106, 10, .18) 48%, transparent 70%);
+    transform: translateX(-100%);
+    animation: offerStripShine 7s ease-in-out infinite;
+}
+
+@keyframes offerStripShine {
+    0%, 55% { transform: translateX(-100%); }
+    85%, 100% { transform: translateX(100%); }
+}
+
+.offer-strip:hover { filter: brightness(1.06); }
+
+.offer-strip:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -4px;
+}
+
+.offer-strip-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.offer-strip-side {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    color: rgba(255, 255, 255, .72);
+    white-space: nowrap;
+}
+
+.offer-strip-side-right { justify-content: flex-end; }
+
+.offer-strip-icon {
+    width: 21px;
+    height: 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: var(--color-accent);
+    color: var(--color-navy);
+    font-size: 10px;
+}
+
+.offer-strip-pulse {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(242, 106, 10, .18);
+    animation: offerStripPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes offerStripPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .5; transform: scale(.7); }
+}
+
+.offer-strip-side-arrow {
+    font-size: 8px;
+    opacity: .7;
+    transition: transform var(--duration-fast) ease;
+}
+
+.offer-strip:hover .offer-strip-side-arrow { transform: translateX(3px); }
+
+.offer-strip-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.offer-strip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .015em;
+    color: var(--color-white);
+}
+
+.offer-strip-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid rgba(242, 106, 10, .7);
+    border-radius: 999px;
+    color: var(--color-accent-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.offer-strip-arrow { transition: transform var(--duration-fast) ease; }
+.offer-strip:hover .offer-strip-arrow { transform: translateX(3px); }
+
+@media (max-width: 767px) {
+    .offer-strip-side { display: none; }
+    .offer-strip-inner { justify-content: center; }
+    .offer-strip-text { font-size: 11px; }
+    .offer-strip-cta { padding: 3px 8px; font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offer-strip::after, .offer-strip-pulse { animation: none; }
+    .offer-strip-arrow, .offer-strip-side-arrow { transition: none; }
+}

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Original PHP source kept for reference.
+    "startupca/**",
   ]),
 ]);
 

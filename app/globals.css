@@ -1,26 +1,63 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/utilities.css";
+@import "./styles/layout.css";
+@import "./styles/components.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* WebSetu warm-orange 60-30-10 palette (light mode) */
+@theme {
+    /* 30% espresso + secondary */
+    --color-navy: #241A12;
+    --color-slatebrand: #6B5A4C;
+    --color-emeraldbrand: #C24A00;
+
+    /* 10% logo orange accent */
+    --color-amberbrand: #FFB067;
+    --color-accent: #F26A0A;
+    --color-accentlight: #FF8A3D;
+    --color-accentdark: #D95600;
+    --color-orange-50: #FFF4EA;
+    --color-orange-100: #FFE7D1;
+    --color-orange-200: #FFD1AC;
+    --color-orange-300: #FFB27D;
+    --color-orange-400: #FF8F4D;
+    --color-orange-500: #F97316;
+    --color-orange-600: #E85D04;
+    --color-orange-700: #C24A00;
+    --color-orange-800: #9A3B00;
+    --color-orange-900: #7A3000;
+
+    /* 60% warm neutrals + cream */
+    --color-cream: #FFF9F3;
+    --color-slate-50: #FAF5EF;
+    --color-slate-100: #F5EDE4;
+    --color-slate-200: #EADCCF;
+    --color-slate-300: #D9C6B5;
+    --color-slate-400: #B09C8B;
+    --color-slate-500: #8A7565;
+    --color-slate-600: #665344;
+    --color-slate-700: #4C3B2F;
+    --color-slate-800: #33261D;
+    --color-slate-900: #241A12;
+    --color-stone-50: #FAF7F2;
+    --color-stone-100: #F3EDE4;
+    --color-stone-200: #E6DCD0;
+    --color-stone-300: #D6C7B7;
+    --color-stone-400: #A9988A;
+    --color-stone-500: #82705F;
+    --color-stone-600: #665647;
+    --color-stone-700: #4A3C31;
+    --color-stone-800: #33261D;
+    --color-stone-900: #241A12;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-slate-600);
+    color-scheme: light;
 }
