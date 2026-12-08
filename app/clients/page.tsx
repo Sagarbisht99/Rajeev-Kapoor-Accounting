@@ -2,13 +2,49 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SplitIntro from "@/components/layout/SplitIntro";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/seo";
+
+const pageTitle = "Clients";
+const pageDescription =
+  "Trusted by leaders and start-ups across Manufacturing, Financial Services, Real Estate, Technology, Hospitality, FMCG, Healthcare, Textiles and more.";
 
 export const metadata: Metadata = {
-  title: "Clients",
-  description:
-    "Rajeev Kapoor & Associates serves leaders and start-ups across Manufacturing, Financial Services, Real Estate, Technology, Hospitality, FMCG, Healthcare, Gems & Jewellery, Textiles and more.",
+  title: pageTitle,
+  description: pageDescription,
+  keywords:
+    "RKA clients, chartered accountant clients, industries served, manufacturing, financial services, real estate, technology, hospitality, FMCG, healthcare, gems and jewellery, textiles",
   alternates: { canonical: "/clients" },
+  openGraph: {
+    url: "/clients",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
 };
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Clients", href: "/clients" },
+];
+
+const clientsSchema = [
+  webPageSchema({
+    type: "CollectionPage",
+    path: "/clients",
+    name: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    image: "/og-image.png",
+    breadcrumbs,
+  }),
+  breadcrumbSchema(breadcrumbs),
+];
 
 const industries = [
   { name: "Manufacturing", icon: "fa-solid fa-industry" },
@@ -82,6 +118,10 @@ export default function ClientsPage() {
           </div>
         </div>
       </section>
+
+      {clientsSchema.map((schema, index) => (
+        <JsonLd key={index} data={schema} />
+      ))}
     </>
   );
 }

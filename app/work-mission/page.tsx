@@ -2,13 +2,48 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SplitIntro from "@/components/layout/SplitIntro";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/seo";
+
+const pageTitle = "Work Mission";
+const pageDescription =
+  "Client’s growth is our growth. Our work mission is timely, accurate and constructive professional service that adds value to clients across India.";
 
 export const metadata: Metadata = {
-  title: "Work Mission",
-  description:
-    "Our work mission at Rajeev Kapoor & Associates: client’s growth is our growth. We provide timely, accurate and constructive services that add value and support economic development.",
+  title: pageTitle,
+  description: pageDescription,
+  keywords:
+    "RKA work mission, client growth, chartered accountant mission, professional advisory services India",
   alternates: { canonical: "/work-mission" },
+  openGraph: {
+    url: "/work-mission",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
 };
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Work Mission", href: "/work-mission" },
+];
+
+const workMissionSchema = [
+  webPageSchema({
+    path: "/work-mission",
+    name: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    image: "/og-image.png",
+    breadcrumbs,
+  }),
+  breadcrumbSchema(breadcrumbs),
+];
 
 const commitments = [
   {
@@ -93,6 +128,10 @@ export default function WorkMissionPage() {
           </div>
         </div>
       </section>
+
+      {workMissionSchema.map((schema, index) => (
+        <JsonLd key={index} data={schema} />
+      ))}
     </>
   );
 }

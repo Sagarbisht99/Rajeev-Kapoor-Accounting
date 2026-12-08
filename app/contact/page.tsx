@@ -2,16 +2,52 @@ import type { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
 import SplitIntro from "@/components/layout/SplitIntro";
 import InquiryForm from "@/components/forms/InquiryForm";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/seo";
 import { identity, site } from "@/lib/site";
 
 const page = site.contactPage;
 
+const pageTitle = "Contact Us";
+const pageDescription =
+  "Contact Rajeev Kapoor & Associates. Call +91 9322949322 or email rk.associates.ca@gmail.com. Office: Wave One, Sector-18, Noida-201301.";
+
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Contact Rajeev Kapoor & Associates. Call +91 9322949322 or email rk.associates.ca@gmail.com. Office: Wave One, Sector-18, Noida-201301. All enquiries handled with complete discretion.",
+  title: pageTitle,
+  description: pageDescription,
+  keywords:
+    "contact chartered accountant Noida, CA firm contact, tax consultant Noida, business advisory Delhi, enquiry RKA",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    url: "/contact",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
 };
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Contact Us", href: "/contact" },
+];
+
+const contactSchema = [
+  webPageSchema({
+    type: "ContactPage",
+    path: "/contact",
+    name: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    image: "/og-image.png",
+    breadcrumbs,
+  }),
+  breadcrumbSchema(breadcrumbs),
+];
 
 export default function ContactPage() {
   return (
@@ -194,6 +230,10 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {contactSchema.map((schema, index) => (
+        <JsonLd key={index} data={schema} />
+      ))}
     </>
   );
 }

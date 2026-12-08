@@ -2,14 +2,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SplitIntro from "@/components/layout/SplitIntro";
 
+const homeTitle = "Rajeev Kapoor & Associates | CA Firm in Noida & Delhi";
+const homeDescription =
+  "Chartered accountants in Noida & Delhi offering business registration, GST, income tax, audits and business assessment services across India.";
+
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      "Rajeev Kapoor & Associates | Chartered Accountants in Noida & Delhi",
-  },
-  description:
-    "Rajeev Kapoor & Associates (RKA) is a Partnership Firm of Chartered Accountants in Noida and Delhi, providing business registration, management, compliance, audit, and business assessment services across India.",
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  keywords:
+    "chartered accountant Noida, chartered accountant Delhi, CA firm India, business registration, GST registration, income tax returns, TDS returns, statutory audit, internal audit, business assessment, RERA services, tax planning",
   alternates: { canonical: "/" },
+  openGraph: {
+    url: "/",
+    title: homeTitle,
+    description: homeDescription,
+    images: ["/og-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
+    images: ["/og-image.png"],
+  },
 };
 
 const services = [

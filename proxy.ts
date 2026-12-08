@@ -4,22 +4,10 @@ import type { NextRequest } from "next/server";
 const canonicalHost = "rka-ca.in";
 
 /**
- * Hosts that should permanently redirect to the canonical origin.
- * `www` and the legacy `.in` domain must never serve duplicate content.
+ * Hosts that should permanently redirect to the canonical origin so the
+ * `www` variant never serves duplicate content.
  */
-const redirectHosts = new Set([
-  `www.${canonicalHost}`,
-  "www.rka-ca.in",
-]);
-
-/**
- * Pages that existed on the old site but no longer have a dedicated page.
- * Send them to the services index instead of a dead 404.
- */
-const legacyPathRedirects: Record<string, string> = {
-  "/services/crm": "/services",
-  "/services/gst-number-registration": "/services",
-};
+const redirectHosts = new Set([`www.${canonicalHost}`]);
 
 export function proxy(request: NextRequest) {
   const host = request.headers
@@ -36,14 +24,6 @@ export function proxy(request: NextRequest) {
   url.protocol = "https:";
   url.hostname = canonicalHost;
   url.port = "";
-
-  const legacyPath =
-    legacyPathRedirects[url.pathname] ??
-    legacyPathRedirects[`${url.pathname}/`];
-
-  if (legacyPath) {
-    url.pathname = legacyPath;
-  }
 
   return NextResponse.redirect(url, 308);
 }

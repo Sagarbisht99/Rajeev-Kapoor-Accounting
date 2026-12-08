@@ -2,13 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SplitIntro from "@/components/layout/SplitIntro";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/seo";
+
+const pageTitle = "Services";
+const pageDescription =
+  "Services by Rajeev Kapoor & Associates: Business Registration, Business Management, Compliances, Audits, RERA and Business Assessment services across India.";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Services by Rajeev Kapoor & Associates: Business Registration, Business Management, Compliances, Audits, RERA and Business Assessment services across India.",
+  title: pageTitle,
+  description: pageDescription,
+  keywords:
+    "business registration, company registration, GST registration, MSME registration, tax planning, GST returns, TDS returns, income tax returns, statutory audit, internal audit, business assessment, RERA services",
   alternates: { canonical: "/services" },
+  openGraph: {
+    url: "/services",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
 };
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+];
 
 const serviceGroups = [
   {
@@ -70,6 +94,26 @@ const serviceGroups = [
       "Special purpose Audits",
     ],
   },
+];
+
+const servicesSchema = [
+  webPageSchema({
+    type: "CollectionPage",
+    path: "/services",
+    name: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    image: "/og-image.png",
+    breadcrumbs,
+  }),
+  breadcrumbSchema(breadcrumbs),
+  itemListSchema({
+    path: "/services",
+    name: "RKA Services",
+    items: serviceGroups.map((group) => ({
+      name: group.title,
+      url: "/services",
+    })),
+  }),
 ];
 
 export default function ServicesPage() {
@@ -209,6 +253,10 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {servicesSchema.map((schema, index) => (
+        <JsonLd key={index} data={schema} />
+      ))}
     </>
   );
 }

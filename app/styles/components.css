@@ -1332,11 +1332,53 @@ body.popup-open {
 }
 
 @media (max-width: 640px) {
-    .enquiry-popup { padding: 12px; align-items: flex-end; }
+    /* Bottom sheet on phones */
+    .enquiry-popup { padding: 0; align-items: flex-end; }
+
     .enquiry-popup__dialog {
-        max-height: calc(100vh - 24px);
-        max-height: calc(100dvh - 24px);
-        border-radius: 18px;
-        padding: 24px 18px 22px;
+        max-width: none;
+        width: 100%;
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-radius: 20px 20px 0 0;
+        padding: 26px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+        animation: enquirySheetUp .3s var(--ease-out) both;
     }
+
+    .enquiry-popup__dialog::before {
+        height: 4px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .enquiry-popup__close {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .enquiry-popup__head { padding-right: 52px; }
+    .enquiry-popup__title { font-size: 1.25rem; }
+    .enquiry-popup__text { font-size: 12.5px; }
+
+    /* Stack fields with comfortable touch targets */
+    .enquiry-popup__dialog form > .grid { gap: 12px; }
+    .enquiry-popup__dialog input,
+    .enquiry-popup__dialog textarea {
+        font-size: 16px; /* stops iOS auto-zoom on focus */
+        min-height: 46px;
+    }
+    .enquiry-popup__dialog textarea { min-height: 110px; }
+    .enquiry-popup__dialog button[type="submit"] { min-height: 48px; }
+}
+
+@keyframes enquirySheetUp {
+    from { opacity: 0; transform: translateY(100%); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .enquiry-popup,
+    .enquiry-popup__dialog { animation: none; }
 }

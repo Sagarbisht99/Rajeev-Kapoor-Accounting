@@ -1,14 +1,50 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
 import SplitIntro from "@/components/layout/SplitIntro";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/seo";
 import { identity } from "@/lib/site";
 
+const pageTitle = "About Us";
+const pageDescription =
+  "Rajeev Kapoor & Associates (RKA) is a Partnership Firm of Chartered Accountants in Noida and Delhi, serving clients across India since 2003.";
+
 export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Rajeev Kapoor & Associates (RKA) is a Partnership Firm of Chartered Accountants with offices in Noida and Delhi, providing business registration, compliance, audit and advisory services across India.",
+  title: pageTitle,
+  description: pageDescription,
+  keywords:
+    "about Rajeev Kapoor & Associates, chartered accountants Noida, CA firm Delhi, ICAI member, partnership firm chartered accountants",
   alternates: { canonical: "/about" },
+  openGraph: {
+    url: "/about",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    images: ["/og-image.png"],
+  },
 };
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about" },
+];
+
+const aboutSchema = [
+  webPageSchema({
+    type: "AboutPage",
+    path: "/about",
+    name: `${pageTitle} | Rajeev Kapoor & Associates`,
+    description: pageDescription,
+    image: "/og-image.png",
+    breadcrumbs,
+  }),
+  breadcrumbSchema(breadcrumbs),
+];
 
 const glance = [
   { label: "Firm", value: "Partnership Firm of Chartered Accountants" },
@@ -118,6 +154,10 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {aboutSchema.map((schema, index) => (
+        <JsonLd key={index} data={schema} />
+      ))}
     </>
   );
 }
