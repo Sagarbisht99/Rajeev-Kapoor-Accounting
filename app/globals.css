@@ -5,51 +5,52 @@
 @import "./styles/layout.css";
 @import "./styles/components.css";
 
-/* WebSetu warm-orange 60-30-10 palette (light mode) */
+/* RKA logo-led 60-30-10 palette (light mode)
+   60% white / blue-tinted neutrals · 30% logo navy · 10% logo green */
 @theme {
-    /* 30% espresso + secondary */
-    --color-navy: #241A12;
-    --color-slatebrand: #6B5A4C;
-    --color-emeraldbrand: #C24A00;
+    /* 30% logo navy + secondary */
+    --color-navy: #12355B;
+    --color-slatebrand: #55708A;
+    --color-emeraldbrand: #7CB342;
 
-    /* 10% logo orange accent */
-    --color-amberbrand: #FFB067;
-    --color-accent: #F26A0A;
-    --color-accentlight: #FF8A3D;
-    --color-accentdark: #D95600;
-    --color-orange-50: #FFF4EA;
-    --color-orange-100: #FFE7D1;
-    --color-orange-200: #FFD1AC;
-    --color-orange-300: #FFB27D;
-    --color-orange-400: #FF8F4D;
-    --color-orange-500: #F97316;
-    --color-orange-600: #E85D04;
-    --color-orange-700: #C24A00;
-    --color-orange-800: #9A3B00;
-    --color-orange-900: #7A3000;
+    /* 10% logo green accent */
+    --color-amberbrand: #8CC152;
+    --color-accent: #4C8527;
+    --color-accentlight: #7CB342;
+    --color-accentdark: #3A6820;
+    --color-green-50: #F2F9EA;
+    --color-green-100: #E4F2D2;
+    --color-green-200: #CBE6AC;
+    --color-green-300: #AAD37C;
+    --color-green-400: #8CC152;
+    --color-green-500: #6FAE3A;
+    --color-green-600: #5A8F2C;
+    --color-green-700: #467020;
+    --color-green-800: #375818;
+    --color-green-900: #2C4714;
 
-    /* 60% warm neutrals + cream */
-    --color-cream: #FFF9F3;
-    --color-slate-50: #FAF5EF;
-    --color-slate-100: #F5EDE4;
-    --color-slate-200: #EADCCF;
-    --color-slate-300: #D9C6B5;
-    --color-slate-400: #B09C8B;
-    --color-slate-500: #8A7565;
-    --color-slate-600: #665344;
-    --color-slate-700: #4C3B2F;
-    --color-slate-800: #33261D;
-    --color-slate-900: #241A12;
-    --color-stone-50: #FAF7F2;
-    --color-stone-100: #F3EDE4;
-    --color-stone-200: #E6DCD0;
-    --color-stone-300: #D6C7B7;
-    --color-stone-400: #A9988A;
-    --color-stone-500: #82705F;
-    --color-stone-600: #665647;
-    --color-stone-700: #4A3C31;
-    --color-stone-800: #33261D;
-    --color-stone-900: #241A12;
+    /* 60% white + cool neutrals */
+    --color-cream: #F5F8FC;
+    --color-slate-50: #F5F8FC;
+    --color-slate-100: #EDF3F9;
+    --color-slate-200: #DCE7F1;
+    --color-slate-300: #C3D4E4;
+    --color-slate-400: #8496A9;
+    --color-slate-500: #62778C;
+    --color-slate-600: #45586D;
+    --color-slate-700: #2C4258;
+    --color-slate-800: #1E3347;
+    --color-slate-900: #12355B;
+    --color-stone-50: #F7FAFD;
+    --color-stone-100: #EDF3F9;
+    --color-stone-200: #DCE7F1;
+    --color-stone-300: #C3D4E4;
+    --color-stone-400: #8496A9;
+    --color-stone-500: #62778C;
+    --color-stone-600: #45586D;
+    --color-stone-700: #2C4258;
+    --color-stone-800: #1E3347;
+    --color-stone-900: #12355B;
 }
 
 @theme inline {

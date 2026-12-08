@@ -1,38 +1,38 @@
 /* ==========================================================================
-   DESIGN TOKENS — WebSetu
-   Warm-orange 60-30-10 palette built around the logo orange, light mode only.
-   60% warm cream/white · 30% espresso · 10% logo orange
+   DESIGN TOKENS — Rajeev Kapoor & Associates
+   Logo-led 60-30-10 palette:
+   60% white / blue-tinted neutrals · 30% logo navy · 10% logo green
    Change here, not in component files.
    ========================================================================== */
 :root {
-    /* ---- 10% accent: logo orange ---- */
-    --color-accent: #F26A0A;
-    --color-accent-light: #FF8A3D;
-    --color-accent-dark: #D95600;
-    --color-orange-50: #FFF4EA;
-    --color-orange-100: #FFE7D1;
-    --color-orange-200: #FFD1AC;
+    /* ---- 10% accent: logo green ---- */
+    --color-accent: #4C8527;
+    --color-accent-light: #7CB342;
+    --color-accent-dark: #3A6820;
+    --color-green-50: #F2F9EA;
+    --color-green-100: #E4F2D2;
+    --color-green-200: #CBE6AC;
 
-    /* ---- 30% secondary: warm espresso ---- */
-    --color-navy: #241A12;
+    /* ---- 30% secondary: logo navy blue ---- */
+    --color-navy: #12355B;
 
-    /* ---- 60% base: warm cream + white + warm neutrals ---- */
+    /* ---- 60% base: white + cool blue-tinted neutrals ---- */
     --color-white: #FFFFFF;
-    --color-cream: #FFF9F3;
-    --color-warm-50: #FAF5EF;
-    --color-warm-100: #F3EBE1;
-    --color-line: #EFE2D5;
-    --color-rose-100: #FFE4CC;
-    --color-rose: #FFB27D;
-    --color-slate-50: #FAF5EF;
-    --color-slate-100: #F5EDE4;
-    --color-slate-200: #EADCCF;
-    --color-slate-400: #B09C8B;
-    --color-slate-500: #8A7565;
-    --color-slate-600: #665344;
-    --color-slate-800: #33261D;
-    --color-slate-900: #241A12;
-    --color-ink: #4C3B2F;
+    --color-cream: #F5F8FC;
+    --color-warm-50: #F7FAFD;
+    --color-warm-100: #EDF3F9;
+    --color-line: #DCE7F1;
+    --color-rose-100: #E4F2D2;
+    --color-rose: #8CC152;
+    --color-slate-50: #F5F8FC;
+    --color-slate-100: #EDF3F9;
+    --color-slate-200: #DCE7F1;
+    --color-slate-400: #8496A9;
+    --color-slate-500: #62778C;
+    --color-slate-600: #45586D;
+    --color-slate-800: #1E3347;
+    --color-slate-900: #12355B;
+    --color-ink: #2C4258;
 
     /* Layout measurements */
     --offer-strip-height: 42px;             /* dynamic header offers strip */

@@ -4,12 +4,10 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
-import Chatbot from "@/components/layout/Chatbot";
-import LeadPopup from "@/components/layout/LeadPopup";
-import OfferPopup from "@/components/layout/OfferPopup";
+import EnquiryPopup from "@/components/layout/EnquiryPopup";
 import PageEffects from "@/components/layout/PageEffects";
 import JsonLd from "@/components/seo/JsonLd";
-import { identity, services, site, siteUrl } from "@/lib/site";
+import { identity, siteUrl } from "@/lib/site";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -18,30 +16,22 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const defaultTitle =
-  "Web Development & Digital Growth Agency in India | WebSetu";
+const defaultTitle = "Rajeev Kapoor & Associates | Chartered Accountants in Noida & Delhi";
 const defaultDescription =
-  "WebSetu provides web development, app development, custom CRM, UI/UX design, Google Ads and GST number registration for businesses across India.";
+  "Rajeev Kapoor & Associates (RKA) is a Partnership Firm of Chartered Accountants in Noida and Delhi, providing business registration, management, compliance, audit, and business assessment services across India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: defaultTitle,
-    template: "%s | WebSetu",
+    template: "%s | Rajeev Kapoor & Associates",
   },
   description: defaultDescription,
   applicationName: identity.siteName,
   authors: [{ name: identity.legalName, url: siteUrl }],
   creator: identity.legalName,
   publisher: identity.legalName,
-  category: "Web Development",
-  classification: "Web Development & Digital Marketing",
-  formatDetection: {
-    telephone: false,
-    email: false,
-    address: false,
-  },
-  manifest: "/manifest.webmanifest",
+  category: "Chartered Accountants",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -80,84 +70,40 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
   },
   alternates: {
     canonical: "/",
-  },
-  verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
-    other: process.env.BING_SITE_VERIFICATION
-      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
-      : undefined,
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FFF9F3",
+  themeColor: "#F5F8FC",
 };
 
 const organizationId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
 
-const serviceCatalog = {
-  "@type": "OfferCatalog",
-  name: "WebSetu Services",
-  itemListElement: services.map((service, index) => ({
-    "@type": "Offer",
-    position: index + 1,
-    itemOffered: {
-      "@type": "Service",
-      name: service.title,
-      description: service.description,
-      url: `${siteUrl}/services/${service.slug}`,
-      provider: { "@id": organizationId },
-    },
-  })),
-};
-
 const globalSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": "AccountingService",
       "@id": organizationId,
       name: identity.siteName,
       legalName: identity.legalName,
       url: siteUrl,
       description: defaultDescription,
-      slogan: identity.tagline,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/logo.png`,
-        width: 1024,
-        height: 1024,
-      },
-      image: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/images/websetu/og-image.png`,
-        width: 1200,
-        height: 630,
-      },
       telephone: identity.phone,
       email: identity.email,
-      priceRange: "₹₹",
-      currenciesAccepted: "INR",
       areaServed: { "@type": "Country", name: "India" },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "A-142, New Ashok Nagar, Vasundhara Enclave, PO: Vasundhara",
-        addressLocality: "Delhi",
-        addressRegion: "Delhi",
-        postalCode: "110096",
+        streetAddress: "Wave One, Sector-18",
+        addressLocality: "Noida",
+        addressRegion: "Uttar Pradesh",
+        postalCode: "201301",
         addressCountry: "IN",
       },
       contactPoint: {
@@ -169,11 +115,6 @@ const globalSchema = {
         availableLanguage: ["en", "hi"],
         url: `${siteUrl}/contact`,
       },
-      knowsAbout: services.map((service) => service.title),
-      hasOfferCatalog: serviceCatalog,
-      ...(site.socials.length
-        ? { sameAs: site.socials.map((social) => social.url) }
-        : {}),
     },
     {
       "@type": "WebSite",
@@ -183,11 +124,6 @@ const globalSchema = {
       description: defaultDescription,
       inLanguage: "en-IN",
       publisher: { "@id": organizationId },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${siteUrl}/search?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
     },
   ],
 };
@@ -205,12 +141,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         />
-        <link
-          rel="alternate"
-          type="application/rss+xml"
-          title="WebSetu Blog RSS Feed"
-          href="/feed.xml"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js');",
@@ -218,16 +148,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full bg-cream text-slate-700 antialiased">
-        <div id="scroll-progress" aria-hidden="true" />
+        <a href="#main-content" className="sr-only sr-only-focusable">
+          Skip to main content
+        </a>
+        <JsonLd data={globalSchema} />
+        <PageEffects />
         <Header />
-        {children}
+        <main id="main-content" className="site-main">
+          {children}
+        </main>
         <Footer />
         <FloatingActions />
-        <Chatbot />
-        <LeadPopup />
-        <OfferPopup />
-        <PageEffects />
-        <JsonLd data={globalSchema} />
+        <EnquiryPopup />
       </body>
     </html>
   );

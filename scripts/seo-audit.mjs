@@ -76,7 +76,7 @@ function jsonLdTypes(html) {
 
 async function crawl() {
   const sitemapRes = await fetch(`${base}/sitemap.xml`, {
-    headers: { "user-agent": "WebSetuSEOAudit/1.0" },
+    headers: { "user-agent": "RKASEOAudit/1.0" },
   });
 
   if (!sitemapRes.ok) {
@@ -99,7 +99,7 @@ async function crawl() {
     const url = new URL(absolute);
     const localUrl = `${base}${url.pathname}${url.search}`;
     const res = await fetch(localUrl, {
-      headers: { "user-agent": "WebSetuSEOAudit/1.0" },
+      headers: { "user-agent": "RKASEOAudit/1.0" },
       redirect: "follow",
     });
     const html = await res.text();

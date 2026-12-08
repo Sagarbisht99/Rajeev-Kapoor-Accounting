@@ -13,7 +13,7 @@ export default function SectionHeading({
 
   return (
     <div className={centered ? "text-center max-w-3xl mx-auto" : ""}>
-      <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold uppercase tracking-wide">
+      <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-50 border border-green-200 text-green-700 text-xs font-bold uppercase tracking-wide">
         <span className="w-1.5 h-1.5 rounded-full bg-amberbrand" />
         {eyebrow}
       </span>

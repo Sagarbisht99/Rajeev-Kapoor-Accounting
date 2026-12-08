@@ -2,18 +2,18 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "WebSetu — Web Development & Digital Growth",
-    short_name: "WebSetu",
+    name: "Rajeev Kapoor & Associates — Chartered Accountants",
+    short_name: "RKA",
     description:
-      "Web development, e-commerce, Google My Business, SEO, Google Ads and digital growth services for businesses across India.",
+      "Chartered Accountants in Noida & Delhi providing business registration, management, compliance, audit, and business assessment services across India.",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#FFF9F3",
-    theme_color: "#F26A0A",
+    background_color: "#F5F8FC",
+    theme_color: "#12355B",
     lang: "en-IN",
     dir: "ltr",
-    categories: ["business", "technology", "marketing"],
+    categories: ["business", "finance"],
     icons: [
       {
         src: "/icon-192.png",

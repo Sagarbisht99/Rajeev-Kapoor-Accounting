@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const canonicalHost = "websetu.live";
+const canonicalHost = "rka-ca.in";
 
 /**
  * Hosts that should permanently redirect to the canonical origin.
@@ -9,8 +9,7 @@ const canonicalHost = "websetu.live";
  */
 const redirectHosts = new Set([
   `www.${canonicalHost}`,
-  "websetu.in",
-  "www.websetu.in",
+  "www.rka-ca.in",
 ]);
 
 /**

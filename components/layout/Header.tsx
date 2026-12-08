@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { homeData, identity, services, site } from "@/lib/site";
+import { identity } from "@/lib/site";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/", match: (path: string) => path === "/" },
@@ -13,22 +13,22 @@ const NAV_ITEMS = [
     match: (path: string) => path.startsWith("/about"),
   },
   {
+    label: "Work Mission",
+    href: "/work-mission",
+    match: (path: string) => path.startsWith("/work-mission"),
+  },
+  {
     label: "Services",
     href: "/services",
     match: (path: string) => path.startsWith("/services"),
   },
   {
-    label: "Pricing",
-    href: "/pricing",
-    match: (path: string) => path.startsWith("/pricing"),
+    label: "Clients",
+    href: "/clients",
+    match: (path: string) => path.startsWith("/clients"),
   },
   {
-    label: "Blogs",
-    href: "/blogs",
-    match: (path: string) => path.startsWith("/blog"),
-  },
-  {
-    label: "Contact",
+    label: "Contact Us",
     href: "/contact",
     match: (path: string) => path.startsWith("/contact"),
   },
@@ -37,15 +37,11 @@ const NAV_ITEMS = [
 export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
 
   if (lastPathname !== pathname) {
     setLastPathname(pathname);
     setMobileOpen(false);
-    setMobileServicesOpen(false);
-    setServicesOpen(false);
   }
 
   useEffect(() => {
@@ -66,25 +62,17 @@ export default function Header() {
     const handleKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setMobileOpen(false);
-      setServicesOpen(false);
     };
 
     const handleResize = () => {
       if (window.innerWidth >= 768) setMobileOpen(false);
     };
 
-    const handleClick = (event: MouseEvent) => {
-      const target = event.target as Element | null;
-      if (!target?.closest(".nav-dropdown")) setServicesOpen(false);
-    };
-
     document.addEventListener("keydown", handleKey);
-    document.addEventListener("click", handleClick);
     window.addEventListener("resize", handleResize);
 
     return () => {
       document.removeEventListener("keydown", handleKey);
-      document.removeEventListener("click", handleClick);
       window.removeEventListener("resize", handleResize);
     };
   }, []);
@@ -92,43 +80,6 @@ export default function Header() {
   return (
     <>
       <div className="fixed top-0 inset-x-0 z-50">
-        <button
-          type="button"
-          className="offer-strip"
-          data-open-offer-popup
-          aria-haspopup="dialog"
-          aria-controls="offer-popup"
-        >
-          <span className="offer-strip-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span className="offer-strip-side offer-strip-side-left">
-              <span className="offer-strip-icon">
-                <i className="fa-solid fa-bolt" aria-hidden="true" />
-              </span>
-              <span>{site.offerStrip.left}</span>
-            </span>
-
-            <span className="offer-strip-label">
-              <span className="offer-strip-text">{homeData.offer.headline}</span>
-              <span className="offer-strip-cta">
-                Explore{" "}
-                <i
-                  className="fa-solid fa-arrow-right offer-strip-arrow"
-                  aria-hidden="true"
-                />
-              </span>
-            </span>
-
-            <span className="offer-strip-side offer-strip-side-right">
-              <span className="offer-strip-pulse" aria-hidden="true" />
-              {site.offerStrip.right}
-              <i
-                className="fa-solid fa-chevron-right offer-strip-side-arrow"
-                aria-hidden="true"
-              />
-            </span>
-          </span>
-        </button>
-
         <div className="bg-navy text-slate-300 border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="h-9 flex items-center justify-between gap-4 text-[11px]">
@@ -161,7 +112,7 @@ export default function Header() {
         <nav className="glass border-b border-slate-200 shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4 h-20 py-4">
-              <Link href="/" className="flex items-center justify-self-start">
+              <Link href="/" className="flex items-center justify-self-start min-w-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={identity.logo}
@@ -175,73 +126,14 @@ export default function Header() {
               <div className="hidden md:flex items-center gap-1 lg:gap-2 text-[15px] font-semibold justify-self-center">
                 {NAV_ITEMS.map((item) => {
                   const active = item.match(pathname);
-
-                  if (item.href === "/services") {
-                    return (
-                      <div
-                        key={item.label}
-                        className={`nav-dropdown relative${servicesOpen ? " open" : ""}`}
-                      >
-                        <button
-                          type="button"
-                          className={`nav-link dropdown-toggle flex items-center gap-1.5 px-3 py-2 rounded-lg transition ${
-                            active
-                              ? "is-active font-bold"
-                              : "text-slate-700 hover:text-accent hover:bg-orange-50"
-                          }`}
-                          aria-expanded={servicesOpen}
-                          aria-haspopup="true"
-                          onClick={() => setServicesOpen((value) => !value)}
-                        >
-                          {item.label}
-                          <i className="fa-solid fa-chevron-down text-[10px] dropdown-chevron transition-transform duration-200" />
-                        </button>
-
-                        <div className="nav-dropdown-menu">
-                          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl p-3">
-                            <div className="scroll-area grid grid-cols-2 gap-1 max-h-[65vh] pr-1">
-                              {services.map((service) => (
-                                <Link
-                                  key={service.slug}
-                                  href={`/services/${service.slug}`}
-                                  onClick={() => setServicesOpen(false)}
-                                  className="group flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-orange-50 transition"
-                                >
-                                  <span className="w-8 h-8 shrink-0 rounded-lg bg-orange-100 text-accent flex items-center justify-center text-xs group-hover:bg-accent group-hover:text-white transition">
-                                    <i className={service.icon} />
-                                  </span>
-                                  <span className="min-w-0">
-                                    <span className="block text-[13px] font-bold text-navy leading-snug truncate">
-                                      {service.title}
-                                    </span>
-                                    <span className="block text-[11px] text-slate-500 leading-snug mt-0.5 line-clamp-1">
-                                      {service.description}
-                                    </span>
-                                  </span>
-                                </Link>
-                              ))}
-                            </div>
-                            <Link
-                              href="/services"
-                              onClick={() => setServicesOpen(false)}
-                              className="mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy text-white text-xs font-bold hover:bg-slate-800 transition"
-                            >
-                              View all services <i className="fa-solid fa-arrow-right" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  }
-
                   return (
                     <Link
                       key={item.label}
                       href={item.href}
                       className={`nav-link whitespace-nowrap px-3 py-2 rounded-lg transition ${
                         active
-                          ? "is-active font-bold bg-orange-50"
-                          : "text-slate-700 hover:text-accent hover:bg-orange-50"
+                          ? "is-active font-bold bg-green-50"
+                          : "text-slate-700 hover:text-accent hover:bg-green-50"
                       }`}
                     >
                       {item.label}
@@ -251,136 +143,69 @@ export default function Header() {
               </div>
 
               <div className="flex items-center justify-self-end gap-3">
-                <div className="relative hidden md:block">
-                  <Link
-                    href="/contact"
-                    data-open-lead-popup
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-navy text-sm font-semibold shadow-md btn-shine hover-lift whitespace-nowrap"
-                  >
-                    Get a Quote{" "}
-                    <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
-                  </Link>
-
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 z-50 pointer-events-none">
-                    <div className="hang-swing">
-                      <div className="flex flex-col items-center">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent/70" />
-                        <span className="w-px h-2 border-l border-dashed border-accent/60" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent/70" />
-                        <span className="w-px h-2 border-l border-dashed border-accent/60" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent/70" />
-                        <span className="w-px h-2 border-l border-dashed border-accent/60" />
-                        <Link
-                          href="/contact"
-                          data-open-lead-popup
-                          className="hang-badge pointer-events-auto mt-0.5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-navy text-[11px] font-bold uppercase tracking-wide whitespace-nowrap hover:brightness-105 transition"
-                        >
-                          <i className="fa-solid fa-star text-[9px]" />
-                          Get Guidance
-                          <i className="fa-solid fa-star text-[9px]" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  data-open-enquiry-popup
+                  aria-haspopup="dialog"
+                  className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-white text-sm font-semibold shadow-md btn-shine hover-lift whitespace-nowrap"
+                >
+                  Get in Touch{" "}
+                  <i className="fa-solid fa-arrow-right text-xs" />
+                </button>
 
                 <button
-                  id="mobile-menu-btn"
                   type="button"
-                  className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-navy"
+                  className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50"
                   aria-label="Open menu"
                   aria-expanded={mobileOpen}
                   aria-controls="mobile-menu"
                   onClick={() => setMobileOpen((value) => !value)}
                 >
-                  <i className="fa-solid fa-bars" />
+                  <i className={`fa-solid ${mobileOpen ? "fa-xmark" : "fa-bars"} text-lg`} />
                 </button>
               </div>
             </div>
+          </div>
 
+          {mobileOpen && (
             <div
               id="mobile-menu"
-              className={`scroll-area md:hidden ${mobileOpen ? "" : "hidden"} pb-4`}
+              className="md:hidden border-t border-slate-200 bg-white"
             >
-              <div className="flex flex-col gap-1 text-sm font-medium bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-1">
                 {NAV_ITEMS.map((item) => {
                   const active = item.match(pathname);
-
-                  if (item.href === "/services") {
-                    return (
-                      <div key={item.label}>
-                        <button
-                          type="button"
-                          data-mobile-services
-                          aria-expanded={mobileServicesOpen}
-                          aria-controls="mobile-services"
-                          className={`mobile-nav-link w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-50 ${
-                            active ? "is-active font-bold" : ""
-                          }`}
-                          onClick={() => setMobileServicesOpen((value) => !value)}
-                        >
-                          <span>{item.label}</span>
-                          <i
-                            className={`fa-solid fa-chevron-down text-[10px] transition-transform duration-200 ${
-                              mobileServicesOpen ? "rotate-180" : ""
-                            }`}
-                          />
-                        </button>
-                        <div
-                          id="mobile-services"
-                          className={`scroll-area pl-3 pt-1 border-l-2 border-orange-100 ml-4 space-y-0.5 ${
-                            mobileServicesOpen ? "" : "hidden"
-                          }`}
-                        >
-                          {services.map((service) => (
-                            <Link
-                              key={service.slug}
-                              href={`/services/${service.slug}`}
-                              onClick={() => setMobileOpen(false)}
-                              className="block px-3 py-2 rounded-lg text-[13px] text-slate-600 hover:bg-orange-50 hover:text-accent"
-                            >
-                              {service.title}
-                            </Link>
-                          ))}
-                          <Link
-                            href="/services"
-                            onClick={() => setMobileOpen(false)}
-                            className="block px-3 py-2 rounded-lg text-[13px] font-semibold text-accent hover:bg-orange-50"
-                          >
-                            View all services →
-                          </Link>
-                        </div>
-                      </div>
-                    );
-                  }
-
                   return (
                     <Link
                       key={item.label}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-50 ${
-                        active ? "is-active font-bold" : ""
+                      className={`block px-3 py-3 rounded-lg text-sm font-semibold transition ${
+                        active
+                          ? "bg-green-50 text-accent"
+                          : "text-slate-700 hover:bg-slate-50"
                       }`}
                     >
                       {item.label}
                     </Link>
                   );
                 })}
-                <Link
-                  href="/contact"
-                  data-open-lead-popup
+                <button
+                  type="button"
+                  data-open-enquiry-popup
+                  aria-haspopup="dialog"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-2 text-center px-4 py-2.5 rounded-full bg-accent text-navy font-semibold hover:brightness-105 transition"
+                  className="mt-2 inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent text-white text-sm font-semibold shadow-md"
                 >
-                  Get a Quote
-                </Link>
+                  Get in Touch <i className="fa-solid fa-arrow-right text-xs" />
+                </button>
               </div>
             </div>
-          </div>
+          )}
         </nav>
       </div>
-      <div className="header-spacer" aria-hidden="true" />
+      {/* Spacer for fixed header */}
+      <div className="h-[116px]" aria-hidden="true" />
     </>
   );
 }

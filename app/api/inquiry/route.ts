@@ -7,10 +7,9 @@ import {
 } from "@/lib/mailer";
 
 const NAME = /^[A-Za-z][A-Za-z .'-]*$/;
+const ORGANISATION = /^[A-Za-z0-9][A-Za-z0-9 .,&()'/+-]*$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const DIGITS = /^[0-9]{7,13}$/;
-const STATE = /^[A-Za-z ]+$/;
-const SERVICES = /^[A-Za-z0-9 ,&/.-]+$/;
+const REQUIREMENT = /^[A-Za-z0-9][A-Za-z0-9 .,&()'/+-]*$/;
 
 function json(ok: boolean, message: string, status = 200) {
   return NextResponse.json({ ok, message }, { status });
@@ -18,10 +17,9 @@ function json(ok: boolean, message: string, status = 200) {
 
 export async function POST(request: Request) {
   let name = "";
+  let organisation = "";
   let email = "";
-  let number = "";
-  let state = "";
-  let services = "";
+  let requirement = "";
 
   try {
     const contentType = request.headers.get("content-type") ?? "";
@@ -29,51 +27,45 @@ export async function POST(request: Request) {
     if (contentType.includes("application/json")) {
       const body = (await request.json()) as Record<string, unknown>;
       name = String(body.name ?? "");
+      organisation = String(body.organisation ?? "");
       email = String(body.email ?? "");
-      number = String(body.number ?? "");
-      state = String(body.state ?? "");
-      services = String(body.services ?? "");
+      requirement = String(body.requirement ?? "");
     } else {
       const form = await request.formData();
       name = String(form.get("name") ?? "");
+      organisation = String(form.get("organisation") ?? "");
       email = String(form.get("email") ?? "");
-      number = String(form.get("number") ?? "");
-      state = String(form.get("state") ?? "");
-      services = String(form.get("services") ?? "");
+      requirement = String(form.get("requirement") ?? "");
     }
   } catch {
     return json(false, "Invalid request body.", 400);
   }
 
   name = name.trim();
+  organisation = organisation.trim();
   email = email.trim();
-  number = number.trim();
-  state = state.trim();
-  services = services.trim();
+  requirement = requirement.trim();
 
   const errors: string[] = [];
 
   if (!name || name.length > 50 || !NAME.test(name)) {
     errors.push("Name: use letters only, maximum 50 characters.");
   }
+  if (!organisation || organisation.length > 80 || !ORGANISATION.test(organisation)) {
+    errors.push("Organisation: maximum 80 characters.");
+  }
   if (!email || email.length > 100 || !EMAIL.test(email)) {
     errors.push("Email: enter a valid email address, maximum 100 characters.");
   }
-  if (!number || !DIGITS.test(number)) {
-    errors.push("Phone number: enter 7 to 13 digits only.");
-  }
-  if (!state || state.length > 20 || !STATE.test(state)) {
-    errors.push("State: use letters only, maximum 20 characters.");
-  }
-  if (!services || services.length > 100 || !SERVICES.test(services)) {
-    errors.push("Service: maximum 100 characters.");
+  if (!requirement || requirement.length > 500 || !REQUIREMENT.test(requirement)) {
+    errors.push("Requirement: maximum 500 characters.");
   }
 
   if (errors.length > 0) {
     return json(false, errors.join(" "), 422);
   }
 
-  const inquiry: Inquiry = { name, email, number, state, services };
+  const inquiry: Inquiry = { name, organisation, email, requirement };
 
   try {
     const info = await sendInquiryEmail(inquiry);

@@ -3,10 +3,9 @@ import siteData from "@/data/site.json";
 
 export type Inquiry = {
   name: string;
+  organisation: string;
   email: string;
-  number: string;
-  state: string;
-  services: string;
+  requirement: string;
 };
 
 type MailConfig = {
@@ -78,10 +77,9 @@ function escapeHtml(value: string): string {
 function buildMessage(inquiry: Inquiry) {
   const rows: Array<[string, string]> = [
     ["Name", inquiry.name],
+    ["Organisation", inquiry.organisation],
     ["Email", inquiry.email],
-    ["Phone", inquiry.number],
-    ["State", inquiry.state],
-    ["Service", inquiry.services],
+    ["Requirement", inquiry.requirement],
   ];
 
   const submittedAt = new Intl.DateTimeFormat("en-IN", {
@@ -90,10 +88,10 @@ function buildMessage(inquiry: Inquiry) {
     timeZone: "Asia/Kolkata",
   }).format(new Date());
 
-  const subject = `New enquiry: ${inquiry.services} — ${inquiry.name}`;
+  const subject = `New enquiry from ${inquiry.name} — ${inquiry.organisation}`;
 
   const text = [
-    "New enquiry from the WebSetu website",
+    "New enquiry from the Rajeev Kapoor & Associates website",
     "",
     ...rows.map(([label, value]) => `${label}: ${value}`),
     "",
@@ -104,10 +102,10 @@ function buildMessage(inquiry: Inquiry) {
 
   const html = `<!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:24px;background:#FFF9F3;font-family:Arial,Helvetica,sans-serif;color:#241A12;">
-    <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #EADCCF;border-radius:16px;overflow:hidden;">
-      <div style="background:#241A12;padding:24px 28px;">
-        <p style="margin:0 0 6px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#FFB067;font-weight:700;">WebSetu Website</p>
+  <body style="margin:0;padding:24px;background:#F5F8FC;font-family:Arial,Helvetica,sans-serif;color:#12355B;">
+    <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #DCE7F1;border-radius:16px;overflow:hidden;">
+      <div style="background:#12355B;padding:24px 28px;">
+        <p style="margin:0 0 6px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#8CC152;font-weight:700;">Rajeev Kapoor &amp; Associates</p>
         <h1 style="margin:0;font-size:22px;line-height:1.3;color:#ffffff;">New enquiry received</h1>
       </div>
       <div style="padding:8px 28px 24px;">
@@ -115,13 +113,13 @@ function buildMessage(inquiry: Inquiry) {
           ${rows
             .map(
               ([label, value]) => `<tr>
-            <td style="padding:14px 0;border-bottom:1px solid #F5EDE4;font-size:12px;font-weight:700;color:#8A7565;width:110px;vertical-align:top;">${escapeHtml(label)}</td>
-            <td style="padding:14px 0;border-bottom:1px solid #F5EDE4;font-size:14px;line-height:1.5;color:#241A12;">${escapeHtml(value)}</td>
+            <td style="padding:14px 0;border-bottom:1px solid #EDF3F9;font-size:12px;font-weight:700;color:#62778C;width:110px;vertical-align:top;">${escapeHtml(label)}</td>
+            <td style="padding:14px 0;border-bottom:1px solid #EDF3F9;font-size:14px;line-height:1.5;color:#12355B;">${escapeHtml(value)}</td>
           </tr>`,
             )
             .join("\n          ")}
         </table>
-        <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#8A7565;">
+        <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#62778C;">
           Received on ${escapeHtml(submittedAt)} IST. Reply to this email to contact the customer directly.
         </p>
       </div>

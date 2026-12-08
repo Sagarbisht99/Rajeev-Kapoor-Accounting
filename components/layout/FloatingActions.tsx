@@ -52,7 +52,7 @@ export default function FloatingActions() {
         aria-label="Call us"
         className="group flex items-center gap-2"
       >
-        <span className="w-12 h-12 rounded-full bg-accent text-navy flex items-center justify-center text-lg shadow-lg hover:scale-110 hover:brightness-105 transition-all duration-300">
+        <span className="w-12 h-12 rounded-full bg-accent text-white flex items-center justify-center text-lg shadow-lg hover:scale-110 hover:brightness-105 transition-all duration-300">
           <i className="fa-solid fa-phone" />
         </span>
         <span className="text-xs font-semibold text-navy bg-white px-3 py-1.5 rounded-full shadow border border-slate-100 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 whitespace-nowrap hidden sm:block">

@@ -44,7 +44,7 @@ details {
     transition: box-shadow var(--duration-base) ease, border-color var(--duration-base) ease;
 }
 details[open] {
-    box-shadow: 0 10px 25px -15px rgba(36, 26, 18, .3);
+    box-shadow: 0 10px 25px -15px rgba(18, 53, 91, .3);
     border-color: var(--color-accent-light);
 }
 

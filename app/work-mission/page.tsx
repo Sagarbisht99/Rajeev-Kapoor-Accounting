@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHero from "@/components/layout/PageHero";
+import SplitIntro from "@/components/layout/SplitIntro";
+
+export const metadata: Metadata = {
+  title: "Work Mission",
+  description:
+    "Our work mission at Rajeev Kapoor & Associates: client’s growth is our growth. We provide timely, accurate and constructive services that add value and support economic development.",
+  alternates: { canonical: "/work-mission" },
+};
+
+const commitments = [
+  {
+    icon: "fa-solid fa-clock",
+    title: "Timeliness",
+    text: "We respect the value of your time and deliver services with punctuality and discipline.",
+  },
+  {
+    icon: "fa-solid fa-bullseye",
+    title: "Accuracy",
+    text: "Precise, dependable work that you can rely on for important business decisions.",
+  },
+  {
+    icon: "fa-solid fa-handshake",
+    title: "Client-First Approach",
+    text: "Your goals guide our advice — we grow when our clients grow.",
+  },
+  {
+    icon: "fa-solid fa-chart-line",
+    title: "Value Addition",
+    text: "Constructive services that support your business and contribute to economic development.",
+  },
+];
+
+export default function WorkMissionPage() {
+  return (
+    <>
+      <PageHero
+        image="/images/websetu/hero.jpg"
+        eyebrow="Work Mission"
+        title="Purpose-driven advisory and services"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Work Mission" }]}
+      />
+
+      <SplitIntro eyebrow="Our Mission" comment="Client’s growth is our growth.">
+        <p>
+          We believe in the statement &ldquo;Client’s growth is our growth&rdquo;.
+          We take pride in assisting our Clients in attaining their goals and
+          objectives in the business ventures and projects. We believe in
+          timeliness and respect and give importance to the value of clients’ as
+          well as our time. In the process, we are guided by the work mission of
+          providing quality service to the clients that adds value to them and
+          contribute to the economic development of the country.
+        </p>
+        <p>
+          We strive to meet the requirements of the clients through timely,
+          accurate and constructive services and look to meet the spectrum of
+          clients’ business requirements through wide range of services provided
+          by us.
+        </p>
+      </SplitIntro>
+
+      <section className="pb-16 lg:pb-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {commitments.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition"
+              >
+                <div className="w-12 h-12 rounded-xl bg-green-100 text-accent flex items-center justify-center text-xl">
+                  <i className={item.icon} />
+                </div>
+                <h2 className="mt-4 text-base font-bold text-navy">
+                  {item.title}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-accent text-white font-semibold hover:brightness-105 transition shadow-md btn-shine hover-lift"
+            >
+              Begin a Conversation
+              <i className="fa-solid fa-arrow-right text-sm" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
