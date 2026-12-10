@@ -131,6 +131,11 @@ const faqs = [
       "Yes. From business registration to ongoing accounting, GST, TDS and income tax compliances, audits and assessments — we support you end to end.",
   },
   {
+    question: "Do you offer Business assessments for management?",
+    answer:
+      "Yes. We conduct independent business assessments and evaluations to help management review performance, identify risks and make informed decisions.",
+  },
+  {
     question: "Is my information kept confidential?",
     answer:
       "Yes. All enquiries and discussions are handled with complete discretion and professional care.",
