@@ -153,11 +153,18 @@ export default function HomePage() {
   return (
     <>
       <section className="home-hero">
-        <div
-          className="home-hero__media"
-          style={{ backgroundImage: "url('/banner.png')" }}
-          aria-hidden="true"
-        />
+        <div className="home-hero__media" aria-hidden="true">
+          <video
+            className="home-hero__video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          >
+            <source src="/hero.mp4" type="video/mp4" />
+          </video>
+        </div>
         <div className="home-hero__veil" aria-hidden="true" />
         <div className="home-hero__inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="home-hero__copy">

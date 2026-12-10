@@ -74,52 +74,6 @@
 .nav-dropdown.open .dropdown-chevron { transform: rotate(180deg); }
 
 /* ==========================================================================
-   HERO — full-bleed illustration with a soft legibility veil
-   ========================================================================== */
-
-.hero-section {
-    position: relative;
-    background-color: #F5F8FC;
-    background-image: var(--hero-bg, url("/images/websetu/hero.jpg"));
-    background-size: cover;
-    background-position: right center;
-    background-repeat: no-repeat;
-}
-
-.hero-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg,
-        rgba(255, 249, 243, .98) 0%,
-        rgba(255, 249, 243, .95) 38%,
-        rgba(255, 249, 243, .82) 55%,
-        rgba(255, 249, 243, .35) 72%,
-        rgba(255, 249, 243, .05) 100%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.hero-section > .max-w-7xl {
-    position: relative;
-    z-index: 1;
-}
-
-@media (max-width: 1023px) {
-    .hero-section {
-        background-position: 72% top;
-    }
-
-    .hero-section::before {
-        background: linear-gradient(180deg,
-            rgba(255, 249, 243, .97) 0%,
-            rgba(255, 249, 243, .93) 45%,
-            rgba(255, 249, 243, .86) 75%,
-            rgba(255, 249, 243, .94) 100%);
-    }
-}
-
-/* ==========================================================================
    INDUSTRIES / ORBIT / WHY CHOOSE
    ========================================================================== */
 
@@ -1091,22 +1045,29 @@ body.offer-popup-open { overflow: hidden; }
 }
 
 /* ==========================================================================
-   HOME HERO — text-led banner over the illustration
+   HOME HERO — background video with a dimmed left side for legibility
    ========================================================================== */
 
 .home-hero {
     position: relative;
     overflow: hidden;
-    background: var(--color-cream);
+    background: var(--color-navy);
     border-bottom: 1px solid var(--color-slate-200);
 }
 
 .home-hero__media {
     position: absolute;
     inset: 0;
-    background-size: cover;
-    background-position: right center;
-    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.home-hero__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    pointer-events: none;
 }
 
 .home-hero__veil {
@@ -1114,11 +1075,11 @@ body.offer-popup-open { overflow: hidden; }
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(245, 248, 252, .98) 0%,
-        rgba(245, 248, 252, .94) 34%,
-        rgba(245, 248, 252, .62) 58%,
-        rgba(245, 248, 252, .12) 82%,
-        rgba(245, 248, 252, 0) 100%
+        rgba(8, 25, 43, .97) 0%,
+        rgba(8, 25, 43, .95) 38%,
+        rgba(8, 25, 43, .80) 55%,
+        rgba(8, 25, 43, .35) 74%,
+        rgba(8, 25, 43, .08) 100%
     );
 }
 
@@ -1137,14 +1098,15 @@ body.offer-popup-open { overflow: hidden; }
     gap: 10px;
     padding: 9px 18px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .88);
-    border: 1px solid var(--color-orange-200);
-    box-shadow: 0 6px 18px -12px rgba(18, 53, 91, .35);
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .28);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px -12px rgba(0, 0, 0, .45);
     font-size: 12.5px;
     font-weight: 600;
-    color: var(--color-navy);
+    color: #fff;
 }
-.home-hero__badge i { color: var(--color-accent); }
+.home-hero__badge i { color: var(--color-amberbrand); }
 
 .home-hero__title {
     margin-top: 22px;
@@ -1152,14 +1114,14 @@ body.offer-popup-open { overflow: hidden; }
     line-height: 1.08;
     font-weight: 800;
     letter-spacing: -.022em;
-    color: var(--color-navy);
+    color: #fff;
 }
 
 .home-hero__lead {
     margin-top: 20px;
     font-size: 1.02rem;
     font-weight: 700;
-    color: var(--color-slate-800);
+    color: var(--color-amberbrand);
 }
 
 .home-hero__text {
@@ -1167,7 +1129,7 @@ body.offer-popup-open { overflow: hidden; }
     max-width: 520px;
     font-size: 15px;
     line-height: 1.85;
-    color: var(--color-slate-600);
+    color: rgba(255, 255, 255, .82);
 }
 
 .home-hero__actions {
@@ -1187,35 +1149,36 @@ body.offer-popup-open { overflow: hidden; }
     color: #fff;
     font-size: 14px;
     font-weight: 600;
-    box-shadow: 0 14px 26px -16px rgba(76, 133, 39, .75);
+    box-shadow: 0 14px 26px -16px rgba(192, 82, 24, .75);
     transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease;
 }
 .home-hero__cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 18px 30px -14px rgba(76, 133, 39, .8);
+    box-shadow: 0 18px 30px -14px rgba(192, 82, 24, .8);
 }
 .home-hero__cta i { transition: transform .3s ease; }
 .home-hero__cta:hover i { transform: translateX(3px); }
 
 .home-hero__cta--ghost {
-    background: rgba(192, 82, 24, .16);
-    color: var(--color-navy);
-    border: 1px solid var(--color-orange-200);
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .35);
     box-shadow: none;
+    backdrop-filter: blur(4px);
 }
 .home-hero__cta--ghost:hover {
-    background: rgba(192, 82, 24, .26);
+    background: rgba(255, 255, 255, .16);
     box-shadow: none;
 }
 
 @media (max-width: 900px) {
-    .home-hero__media { background-position: 78% center; opacity: .45; }
+    .home-hero__video { object-position: 72% center; }
     .home-hero__veil {
         background: linear-gradient(
             180deg,
-            rgba(245, 248, 252, .96) 0%,
-            rgba(245, 248, 252, .88) 60%,
-            rgba(245, 248, 252, .7) 100%
+            rgba(10, 29, 50, .94) 0%,
+            rgba(10, 29, 50, .84) 60%,
+            rgba(10, 29, 50, .76) 100%
         );
     }
     .home-hero__inner { padding-top: 40px; padding-bottom: 46px; }
