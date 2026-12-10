@@ -1345,3 +1345,97 @@ body.popup-open {
     .enquiry-popup,
     .enquiry-popup__dialog { animation: none; }
 }
+
+/* ==========================================================================
+   CLIENT TESTIMONIALS — dark navy slider with editorial serif quotes
+   ========================================================================== */
+
+.testimonials {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(900px 420px at 50% -10%, rgba(192, 82, 24, .18), transparent 70%),
+        var(--color-navy);
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.testimonials__eyebrow {
+    color: var(--color-orange-300);
+    letter-spacing: .22em;
+}
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 34px 30px 32px;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid rgba(255, 255, 255, .12);
+    transition: border-color .3s ease, background-color .3s ease, transform .3s ease;
+}
+
+.testimonial-card:hover {
+    background: rgba(255, 255, 255, .055);
+    border-color: rgba(240, 154, 87, .45);
+}
+
+.testimonial-mark {
+    font-family: Georgia, Cambria, "Times New Roman", serif;
+    font-size: 2.9rem;
+    line-height: .7;
+    color: rgba(240, 154, 87, .55);
+    user-select: none;
+}
+
+.testimonial-quote {
+    font-family: Georgia, Cambria, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.03rem;
+    line-height: 1.95;
+    color: rgba(255, 255, 255, .9);
+}
+
+.testimonial-divider {
+    width: 34px;
+    height: 1px;
+    margin: 26px 0 22px;
+    background: rgba(240, 154, 87, .75);
+}
+
+.testimonial-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .28);
+    color: #fff;
+    font-size: 13px;
+    transition: background-color .25s ease, border-color .25s ease, opacity .25s ease;
+}
+
+.testimonial-arrow:hover:not(:disabled) {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.testimonial-arrow:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.testimonial-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .28);
+    transition: width .3s ease, background-color .3s ease;
+}
+
+.testimonial-dot:hover { background: rgba(255, 255, 255, .55); }
+
+.testimonial-dot.is-active {
+    width: 26px;
+    background: var(--color-amberbrand);
+}

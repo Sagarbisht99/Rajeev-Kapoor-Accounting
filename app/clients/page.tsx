@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import SplitIntro from "@/components/layout/SplitIntro";
+import TestimonialSlider from "@/components/clients/TestimonialSlider";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seo";
 
@@ -119,6 +120,8 @@ export default function ClientsPage() {
           </div>
         </div>
       </section>
+
+      <TestimonialSlider />
 
       {clientsSchema.map((schema, index) => (
         <JsonLd key={index} data={schema} />
