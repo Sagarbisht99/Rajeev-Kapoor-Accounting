@@ -5,39 +5,20 @@ import { useEffect, useState } from "react";
 const testimonials = [
   {
     quote:
-      "Their transaction advisory team brought a level of financial rigour that gave our board complete confidence in the deal.",
-    role: "CFO",
-    org: "Listed Infrastructure Conglomerate",
-  },
-  {
-    quote:
-      "They have been our advisors for over fifteen years. They understand our business as well as we do.",
-    role: "Managing Director",
-    org: "Private Family Office, Delhi",
-  },
-  {
-    quote:
-      "When we faced a complex regulatory matter, they were the only firm we trusted to handle it with the required discretion and expertise.",
-    role: "Group General Counsel",
+      "We appreciate your professional work ethics & the initiative taken by you to highlight this instance. We have noted your valued contribution",
+    role: "National Head",
     org: "Leading NBFC",
   },
   {
-    quote:
-      "Their team set up our entity, registrations and compliance calendar end to end. We could focus entirely on launching the business.",
-    role: "Founder",
-    org: "D2C Start-up, Noida",
+    quote: "Thanks for the feedback. We’ll act on these inputs",
+    role: "Regional Head",
+    org: "Listed Company",
   },
   {
     quote:
-      "The audit was thorough, well-planned and finished well before the statutory deadline. Communication throughout was excellent.",
-    role: "Finance Head",
-    org: "Manufacturing Group",
-  },
-  {
-    quote:
-      "Clear, practical advice on a complex tax position. They explained every option before we decided.",
-    role: "Promoter",
-    org: "Real Estate Developer",
+      "The efforts put by Rajeev Kapoor & Associates to systematize our Business and compliances is highly appreciable",
+    role: "Managing Director",
+    org: "Manufacturing Company",
   },
 ];
 

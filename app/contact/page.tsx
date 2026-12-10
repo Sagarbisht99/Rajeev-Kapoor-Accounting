@@ -194,7 +194,13 @@ export default function ContactPage() {
                   Our Office
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-slate-300">
-                  <span className="font-semibold text-white">{identity.legalName}</span>
+                  <span className="font-semibold text-white">
+                    Rajeev Kapoor &amp; Associates
+                  </span>
+                  <br />
+                  <span className="font-semibold text-white">
+                    Chartered Accountants
+                  </span>
                   <br />
                   {identity.address}
                 </p>
@@ -205,7 +211,7 @@ export default function ContactPage() {
                   </a>
                 </p>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Wave+One+Sector+18+Noida+201301"
+                  href="https://maps.app.goo.gl/VhhkjNxZeSBnetio9"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex w-fit items-center gap-2 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:brightness-105 transition shadow-md"
