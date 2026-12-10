@@ -99,7 +99,7 @@ export default function Header() {
                   <span className="truncate">{identity.email}</span>
                 </a>
               </div>
-              <div className="flex items-center gap-3 shrink-0">
+              <div className="hidden md:flex items-center gap-3 shrink-0">
                 <span className="flex items-center gap-1.5 min-w-0">
                   <i className="fa-solid fa-location-dot text-[10px] text-orangebrand shrink-0" />
                   <span className="truncate">{identity.address}</span>

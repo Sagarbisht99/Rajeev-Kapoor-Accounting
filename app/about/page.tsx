@@ -60,7 +60,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        image="/images/websetu/contact-team.jpg"
+        image="/images/about-us.jpg"
         eyebrow="About the Firm"
         title="Decades of Professionalism"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}

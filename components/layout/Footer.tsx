@@ -60,8 +60,10 @@ export default function Footer() {
                   className="h-10 w-auto object-contain"
                 />
               </div>
-              <p className="mt-4 text-sm font-bold text-white">
-                {identity.legalName}
+              <p className="mt-4 text-sm font-bold leading-6 text-white">
+                Rajeev Kapoor &amp; Associates
+                <br />
+                Chartered Accountants
               </p>
               <p className="mt-2 text-sm leading-6 text-slate-400 max-w-sm">
                 A Partnership Firm of Chartered Accountants with offices in

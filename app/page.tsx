@@ -131,9 +131,9 @@ const faqs = [
       "Yes. From business registration to ongoing accounting, GST, TDS and income tax compliances, audits and assessments — we support you end to end.",
   },
   {
-    question: "Do you offer business assessments for loans or funding?",
+    question: "Do you offer Business assessments for management?",
     answer:
-      "Yes. We conduct independent business assessments and evaluations to support funding, partnerships and growth decisions.",
+      "Yes. We conduct independent business assessments and evaluations to help management review performance, identify risks and make informed decisions.",
   },
   {
     question: "Is my information kept confidential?",
@@ -173,8 +173,8 @@ export default function HomePage() {
               Chartered Accountants serving Businesses across India
             </span>
             <h1 className="home-hero__title">
-              Complete Business Setup, Management, Compliances, Taxation, Audits
-              &amp; Assessments
+              Complete solutions for setting up Business, managing Business,
+              Compliances, Taxation, Audits and Business Assessments
             </h1>
             <p className="home-hero__lead">
               Your Business, Our Expertise

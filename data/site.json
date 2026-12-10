@@ -1,7 +1,7 @@
 {
   "identity": {
-    "siteName": "Rajeev Kapoor & Associates",
-    "legalName": "Rajeev Kapoor & Associates",
+    "siteName": "Rajeev Kapoor & Associates Chartered Accountants",
+    "legalName": "Rajeev Kapoor & Associates Chartered Accountants",
     "logo": "/logo.png",
     "tagline": "Chartered Accountants",
     "phone": "+91-9322-94-9322",
@@ -156,7 +156,7 @@
         {
           "icon": "fa-user-tie",
           "color": "bg-orange-100 text-accentdark",
-          "title": "Since 2003",
+          "title": "Experienced Professionals Since 2003",
           "text": "Led by CA Rajeev Kapoor, a member of ICAI, with decades of hands-on practice."
         },
         {
