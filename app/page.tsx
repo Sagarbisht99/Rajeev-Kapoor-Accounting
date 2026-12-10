@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SplitIntro from "@/components/layout/SplitIntro";
+import SectionHeading from "@/components/ui/SectionHeading";
+import JsonLd from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/seo";
+import { identity } from "@/lib/site";
 
 const homeTitle = "Rajeev Kapoor & Associates | CA Firm in Noida & Delhi";
 const homeDescription =
@@ -47,24 +51,102 @@ const services = [
     title: "Audits",
     text: "Income Tax, GST, Statutory, Internal, Stock, TDS, Process, Due Diligence and Special purpose audits.",
   },
+  {
+    icon: "fa-solid fa-chart-line",
+    title: "Assessment & Evaluation",
+    text: "Business Assessment service, Risk Assessment, Business-Diagnosis, helping Businesses evaluate and improve.",
+  },
 ];
 
-const industries = [
-  "Manufacturing",
-  "Financial Services",
-  "Real Estate",
-  "Technology",
-  "Hospitality",
-  "FMCG",
-  "Healthcare",
-  "Gems & Jewellery",
-  "Textiles",
+const whyChoose = [
+  {
+    icon: "fa-solid fa-user-tie",
+    title: "Since 2003",
+    text: "Led by CA Rajeev Kapoor, an ICAI member, with decades of hands-on practice.",
+  },
+  {
+    icon: "fa-solid fa-shield-halved",
+    title: "Confidential & Trusted",
+    text: "Every enquiry and engagement is handled with complete discretion and professional care.",
+  },
+  {
+    icon: "fa-solid fa-list-check",
+    title: "End-to-End Services",
+    text: "From business setup and compliances to audits and assessments — all under one roof.",
+  },
+  {
+    icon: "fa-solid fa-map-location-dot",
+    title: "Pan-India Network",
+    text: "Offices in Noida and Delhi, with associates all over India.",
+  },
+  {
+    icon: "fa-solid fa-clock",
+    title: "Timely Delivery",
+    text: "We respect the value of your time and deliver with punctuality and discipline.",
+  },
+  {
+    icon: "fa-solid fa-lightbulb",
+    title: "Practical Advice",
+    text: "Solutions tailored to each client’s requirements, not standard readymade services.",
+  },
 ];
 
-const stats = [
-  { value: "Since 2003", label: "Professional practice" },
-  { value: "Noida & Delhi", label: "Office locations" },
-  { value: "Pan-India", label: "Associate network" },
+const processSteps = [
+  {
+    icon: "fa-solid fa-comments",
+    title: "Understand",
+    text: "We listen to your requirements, business goals and current position.",
+  },
+  {
+    icon: "fa-solid fa-clipboard-list",
+    title: "Plan",
+    text: "We outline the right approach, scope and timeline with clear deliverables.",
+  },
+  {
+    icon: "fa-solid fa-gears",
+    title: "Execute",
+    text: "Our team completes the work with accuracy, compliance and regular updates.",
+  },
+  {
+    icon: "fa-solid fa-headset",
+    title: "Support",
+    text: "We stay available for ongoing compliance, reviews and business advice.",
+  },
+];
+
+const faqs = [
+  {
+    question: "What services does RKA provide?",
+    answer:
+      "We provide Business Registration, Business Management, Compliances, Taxation, Audits, RERA Services and Business Assessment & Evaluation services.",
+  },
+  {
+    question: "Do you work with clients outside Noida and Delhi?",
+    answer:
+      "Yes. We have offices in Noida and Delhi and associates all over India, and we regularly serve clients across the country.",
+  },
+  {
+    question: "Can you help with both setup and ongoing compliance?",
+    answer:
+      "Yes. From business registration to ongoing accounting, GST, TDS and income tax compliances, audits and assessments — we support you end to end.",
+  },
+  {
+    question: "Do you offer business assessments for loans or funding?",
+    answer:
+      "Yes. We conduct independent business assessments and evaluations to support funding, partnerships and growth decisions.",
+  },
+  {
+    question: "Is my information kept confidential?",
+    answer:
+      "Yes. All enquiries and discussions are handled with complete discretion and professional care.",
+  },
+  {
+    question: "How do I get started?",
+    answer:
+      "Call us at " +
+      identity.phone +
+      " or send an enquiry through the form. We will understand your requirement and suggest the right next step.",
+  },
 ];
 
 export default function HomePage() {
@@ -81,14 +163,14 @@ export default function HomePage() {
           <div className="home-hero__copy">
             <span className="home-hero__badge">
               <i className="fa-solid fa-briefcase" aria-hidden="true" />
-              Chartered Accountants serving businesses across India
+              Chartered Accountants serving Businesses across India
             </span>
             <h1 className="home-hero__title">
-              Complete Business, Taxation &amp; Corporate Compliance Solutions in
-              India
+              Complete Business Setup, Management, Compliances, Taxation, Audits
+              &amp; Assessments
             </h1>
             <p className="home-hero__lead">
-              Your Business. Our Expertise. Simplifying Every Compliance.
+              Your Business, Our Expertise
             </p>
             <p className="home-hero__text">
               Rajeev Kapoor &amp; Associates (RKA) is a Partnership Firm of
@@ -113,29 +195,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <SplitIntro eyebrow="About the Firm" comment="Built from practice, not theory.">
+      <SplitIntro eyebrow="About the Firm" comment="Professionals empowering Businesses">
         <p>
           Rajeev Kapoor &amp; Associates (RKA) is a Partnership Firm of Chartered
-          Accountants having Offices in Noida and Delhi and Associates all over
-          India. The firm was setup by CA Rajeev Kapoor, a Member of the
-          Institute of Chartered Accountants of India (ICAI) since 2003.
+          Accountants having offices in Noida and Delhi and associates all over
+          India. The firm was setup by CA Rajeev Kapoor, a member of ICAI since
+          2003.
         </p>
         <p>
-          We provide services across Business Registration, Business Management,
-          Compliances, Audits, RERA Services and Business Assessment Services —
-          with solutions tailored to each client’s requirements.
+          We provide Services for Business Registration, Business Management,
+          Compliances, Taxation, Audits and Business Assessment and Evaluation
+          with solutions tailored to each Client’s requirements.
         </p>
-
-        <div className="mt-8 grid grid-cols-3 gap-4 max-w-md not-italic">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <div className="text-sm font-bold text-navy">{s.value}</div>
-              <div className="mt-0.5 text-[11px] leading-tight text-slate-500">
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </div>
 
         <div className="mt-8 flex flex-wrap gap-4 not-italic">
           <Link
@@ -147,7 +218,7 @@ export default function HomePage() {
           </Link>
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 rounded-lg border-2 border-accent bg-white px-7 py-3.5 font-semibold text-accent transition shadow-sm hover:bg-green-50 hover-lift"
+            className="inline-flex items-center gap-2 rounded-lg border-2 border-accent bg-white px-7 py-3.5 font-semibold text-accent transition shadow-sm hover:bg-orange-50 hover-lift"
           >
             Our Services
           </Link>
@@ -158,11 +229,11 @@ export default function HomePage() {
       <section className="py-14 lg:py-20 bg-slate-50 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-block px-4 py-1.5 rounded-md bg-green-50 border border-green-200 text-green-700 text-xs font-bold">
+            <span className="inline-block px-4 py-1.5 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold">
               Our Services
             </span>
             <h2 className="mt-5 text-3xl sm:text-4xl font-bold text-navy leading-tight">
-              Services across Industries
+              Services Across Industries
             </h2>
             <p className="mt-4 text-[15px] leading-7 text-slate-600">
               Solutions as per requirements — from business setup to compliances,
@@ -170,13 +241,13 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {services.map((s) => (
               <div
                 key={s.title}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300"
               >
-                <div className="w-12 h-12 rounded-xl bg-green-100 text-accent flex items-center justify-center text-xl">
+                <div className="w-12 h-12 rounded-xl bg-orange-100 text-accent flex items-center justify-center text-xl">
                   <i className={s.icon} />
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-navy">{s.title}</h3>
@@ -197,41 +268,131 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Clients / Industries */}
-      <section className="py-14 lg:py-20 bg-white">
+      {/* Why Choose */}
+      <section className="py-14 lg:py-20 bg-white" id="why-choose">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
+          <SectionHeading
+            eyebrow="Why RKA"
+            title="Why Businesses Choose Us"
+            intro="A practical, transparent and results-focused approach to business setup, compliance and growth."
+          />
+
+          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {whyChoose.map((item) => (
+              <article
+                key={item.title}
+                className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300"
+              >
+                <div className="w-12 h-12 rounded-xl bg-orange-100 text-accent flex items-center justify-center text-xl">
+                  <i className={item.icon} />
+                </div>
+                <h3 className="mt-5 text-lg font-bold text-navy">{item.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Clients / Industries */}
+      <section className="py-14 lg:py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="inline-block px-4 py-1.5 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold">
+              Clients
+            </span>
+            <h2 className="mt-5 text-3xl sm:text-4xl font-bold leading-tight text-navy">
+              Trusted by Clients across Industries
+            </h2>
+            <p className="mt-4 text-accentdark font-semibold italic">
+              Relationships built over decades
+            </p>
+            <p className="mt-5 text-[15px] leading-7 text-slate-600">
+              Our clients include Leaders and Start-ups across diverse
+              industries. It gives us deep understanding of business-specific
+              requirements and challenges, enabling us to provide strategies and
+              solutions as per client requirements.
+            </p>
+            <Link
+              href="/clients"
+              className="mt-6 inline-flex items-center gap-2 text-accentdark font-semibold hover:underline"
+            >
+              See our clients <i className="fa-solid fa-arrow-right text-sm" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="py-14 lg:py-20 bg-white" id="process">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="How We Work"
+            title="Our Process"
+            intro="A clear, structured path from your first conversation to ongoing support."
+          />
+
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {processSteps.map((step, index) => (
+              <div
+                key={step.title}
+                className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute right-4 top-2 text-5xl font-extrabold text-orange-100 select-none"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="relative w-11 h-11 rounded-xl bg-accent text-white flex items-center justify-center text-lg">
+                  <i className={step.icon} />
+                </div>
+                <h3 className="relative mt-4 text-base font-bold text-navy">
+                  {step.title}
+                </h3>
+                <p className="relative mt-2 text-sm leading-6 text-slate-600">
+                  {step.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-14 lg:py-20 bg-slate-50" id="faq">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-md bg-green-50 border border-green-200 text-green-700 text-xs font-bold">
-                Clients
+              <span className="inline-block px-4 py-1.5 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold">
+                FAQs
               </span>
               <h2 className="mt-5 text-3xl sm:text-4xl font-bold leading-tight text-navy">
-                Trusted by Clients across Industries
+                Frequently Asked Questions
               </h2>
-              <p className="mt-4 text-accentdark font-semibold italic">
-                Relationships built over decades
+              <p className="mt-4 text-[15px] leading-7 text-slate-600">
+                Quick answers about our services, process and how we work with
+                clients across India.
               </p>
-              <p className="mt-5 text-[15px] leading-7 text-slate-600">
-                Our clients include Leaders and Start-ups across diverse
-                industries. It gives us deep understanding of business-specific
-                requirements and challenges, enabling us to provide strategies and
-                solutions as per client requirements.
-              </p>
-              <Link
-                href="/clients"
-                className="mt-6 inline-flex items-center gap-2 text-accentdark font-semibold hover:underline"
-              >
-                See our clients <i className="fa-solid fa-arrow-right text-sm" />
-              </Link>
             </div>
-            <div className="flex flex-wrap gap-3">
-              {industries.map((ind) => (
-                <span
-                  key={ind}
-                  className="inline-flex items-center rounded-full bg-green-50 border border-green-100 px-4 py-2 text-sm font-medium text-navy"
+
+            <div className="space-y-3">
+              {faqs.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="faq-item rounded-xl border border-slate-200 bg-white px-5 py-4"
                 >
-                  {ind}
-                </span>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-navy">
+                    {faq.question}
+                    <i
+                      className="faq-item__icon fa-solid fa-plus text-accent shrink-0 transition-transform duration-200"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">
+                    {faq.answer}
+                  </p>
+                </details>
               ))}
             </div>
           </div>
@@ -243,7 +404,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-md bg-white/10 border border-white/20 text-green-300 text-xs font-bold">
+              <span className="inline-block px-4 py-1.5 rounded-md bg-white/10 border border-white/20 text-orange-300 text-xs font-bold">
                 Contact Us
               </span>
               <h2 className="mt-5 text-3xl sm:text-4xl font-bold leading-tight">
@@ -254,7 +415,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="space-y-4">
-              <a href="tel:+919322949322" className="flex items-center gap-4 group">
+              <a href={identity.phoneLink} className="flex items-center gap-4 group">
                 <span className="w-12 h-12 rounded-full bg-white/10 text-amberbrand flex items-center justify-center text-lg">
                   <i className="fa-solid fa-phone" />
                 </span>
@@ -262,8 +423,8 @@ export default function HomePage() {
                   <span className="block text-xs font-bold text-slate-400 uppercase tracking-wide">
                     Phone
                   </span>
-                  <span className="block text-lg font-semibold text-white group-hover:text-amberbrand transition">
-                    +91 9322949322
+                  <span className="block text-lg font-semibold text-amberbrand group-hover:text-white transition">
+                    {identity.phone}
                   </span>
                 </span>
               </a>
@@ -308,6 +469,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <JsonLd data={faqSchema(faqs, "/")} />
     </>
   );
 }

@@ -1,17 +1,17 @@
 /* ==========================================================================
    DESIGN TOKENS — Rajeev Kapoor & Associates
    Logo-led 60-30-10 palette:
-   60% white / blue-tinted neutrals · 30% logo navy · 10% logo green
+   60% white / blue-tinted neutrals · 30% logo navy · 10% brand orange
    Change here, not in component files.
    ========================================================================== */
 :root {
-    /* ---- 10% accent: logo green ---- */
-    --color-accent: #4C8527;
-    --color-accent-light: #7CB342;
-    --color-accent-dark: #3A6820;
-    --color-green-50: #F2F9EA;
-    --color-green-100: #E4F2D2;
-    --color-green-200: #CBE6AC;
+    /* ---- 10% accent: brand orange ---- */
+    --color-accent: #C05218;
+    --color-accent-light: #F09A57;
+    --color-accent-dark: #9C3F12;
+    --color-orange-50: #FFF4EC;
+    --color-orange-100: #FDE6D3;
+    --color-orange-200: #FACBAC;
 
     /* ---- 30% secondary: logo navy blue ---- */
     --color-navy: #12355B;
@@ -22,8 +22,8 @@
     --color-warm-50: #F7FAFD;
     --color-warm-100: #EDF3F9;
     --color-line: #DCE7F1;
-    --color-rose-100: #E4F2D2;
-    --color-rose: #8CC152;
+    --color-rose-100: #FDE6D3;
+    --color-rose: #EF8547;
     --color-slate-50: #F5F8FC;
     --color-slate-100: #EDF3F9;
     --color-slate-200: #DCE7F1;
@@ -36,7 +36,7 @@
 
     /* Layout measurements */
     --offer-strip-height: 42px;             /* dynamic header offers strip */
-    --header-offset: calc(116px + var(--offer-strip-height));
+    --header-offset: calc(100px + var(--offer-strip-height));
     --ticker-height: 48px;                  /* fixed bottom ticker */
     --scroll-padding: calc(var(--header-offset) + 4px);
 

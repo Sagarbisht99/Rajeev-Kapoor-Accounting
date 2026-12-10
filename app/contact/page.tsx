@@ -10,7 +10,7 @@ const page = site.contactPage;
 
 const pageTitle = "Contact Us";
 const pageDescription =
-  "Contact Rajeev Kapoor & Associates. Call +91 9322949322 or email rk.associates.ca@gmail.com. Office: Wave One, Sector-18, Noida-201301.";
+  "Contact Rajeev Kapoor & Associates. Call +91-9322-94-9322 or email rk.associates.ca@gmail.com. Office: Wave One, Sector-18, Noida-201301.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -53,7 +53,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        image="/images/websetu/blog-web-partner.jpg"
+        image="/images/contact-hero.jpg"
         eyebrow="Contact Us"
         title="Begin a confidential conversation"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
@@ -61,24 +61,23 @@ export default function ContactPage() {
 
       <SplitIntro
         eyebrow="Get in Touch"
-        comment="Professional. Discreet. Reliable."
+        comment="Professional | Discreet | Reliable"
       >
         <p>
           All enquiries and discussions are handled with complete discretion.
-          Reach out to us for professional advisory, compliance, audit, and
-          business assessment services.
+          Reach out to us:
         </p>
 
         <div className="mt-7 space-y-4 not-italic">
           <a href={identity.phoneLink} className="flex items-center gap-4 group no-underline">
-            <span className="w-12 h-12 shrink-0 rounded-full bg-green-100 text-accentdark flex items-center justify-center text-lg group-hover:bg-accent group-hover:text-white transition">
+            <span className="w-12 h-12 shrink-0 rounded-full bg-orange-100 text-accentdark flex items-center justify-center text-lg group-hover:bg-accent group-hover:text-white transition">
               <i className="fa-solid fa-phone" />
             </span>
             <span>
               <span className="block text-xs font-bold uppercase tracking-wide text-slate-500">
                 Phone
               </span>
-              <span className="block text-lg font-bold text-navy group-hover:text-accent transition">
+              <span className="block text-lg font-bold text-accent group-hover:text-navy transition">
                 {identity.phone}
               </span>
             </span>
@@ -88,7 +87,7 @@ export default function ContactPage() {
             href={`mailto:${identity.email}`}
             className="flex items-center gap-4 group no-underline"
           >
-            <span className="w-12 h-12 shrink-0 rounded-full bg-green-100 text-accentdark flex items-center justify-center text-lg group-hover:bg-accent group-hover:text-white transition">
+            <span className="w-12 h-12 shrink-0 rounded-full bg-orange-100 text-accentdark flex items-center justify-center text-lg group-hover:bg-accent group-hover:text-white transition">
               <i className="fa-solid fa-envelope" />
             </span>
             <span>
@@ -102,7 +101,7 @@ export default function ContactPage() {
           </a>
 
           <div className="flex items-center gap-4">
-            <span className="w-12 h-12 shrink-0 rounded-full bg-green-100 text-accentdark flex items-center justify-center text-lg">
+            <span className="w-12 h-12 shrink-0 rounded-full bg-orange-100 text-accentdark flex items-center justify-center text-lg">
               <i className="fa-solid fa-location-dot" />
             </span>
             <span>
@@ -153,12 +152,12 @@ export default function ContactPage() {
                   </div>
                 ))}
 
-                <div className="mt-8 rounded-2xl bg-white border border-green-100 p-5 shadow-sm">
+                <div className="mt-8 rounded-2xl bg-white border border-orange-100 p-5 shadow-sm">
                   <p className="text-sm font-bold text-navy">Direct Contact</p>
                   <div className="mt-3 space-y-2 text-sm text-slate-700">
                     <p className="flex items-center gap-2">
                       <i className="fa-solid fa-phone text-accentdark w-4" />
-                      <a href={identity.phoneLink} className="hover:text-accent">
+                      <a href={identity.phoneLink} className="hover:text-accent font-semibold text-accent">
                         {identity.phone}
                       </a>
                     </p>
@@ -188,7 +187,7 @@ export default function ContactPage() {
           <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-xl">
             <div className="grid lg:grid-cols-[0.9fr_1.4fr]">
               <div className="bg-navy text-white p-7 sm:p-10 flex flex-col justify-center">
-                <span className="inline-block w-fit px-4 py-1.5 rounded-md bg-white/10 border border-white/20 text-green-300 text-xs font-semibold uppercase tracking-wide">
+                <span className="inline-block w-fit px-4 py-1.5 rounded-md bg-white/10 border border-white/20 text-orange-300 text-xs font-semibold uppercase tracking-wide">
                   Visit Us
                 </span>
                 <h2 className="mt-5 text-2xl sm:text-3xl font-bold leading-tight">
@@ -200,8 +199,8 @@ export default function ContactPage() {
                   {identity.address}
                 </p>
                 <p className="mt-3 text-sm text-slate-300">
-                  <i className="fa-solid fa-phone mr-2 text-green-400" />
-                  <a href={identity.phoneLink} className="hover:text-white">
+                  <i className="fa-solid fa-phone mr-2 text-orange-400" />
+                  <a href={identity.phoneLink} className="text-amberbrand font-semibold hover:text-white">
                     {identity.phone}
                   </a>
                 </p>

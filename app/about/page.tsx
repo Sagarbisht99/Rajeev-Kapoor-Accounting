@@ -47,25 +47,13 @@ const aboutSchema = [
 ];
 
 const glance = [
-  { label: "Firm", value: "Partnership Firm of Chartered Accountants" },
+  { label: "Firm", value: "Chartered Accountants" },
   { label: "Established", value: "By CA Rajeev Kapoor (ICAI Member since 2003)" },
   { label: "Offices", value: "Noida & Delhi, with Associates all over India" },
   {
     label: "Focus",
-    value: "Business Setup, Management, Compliances, Audits & Assessments",
+    value: "Setting up Business, Managing Business, Compliances, Audits & Assessments",
   },
-];
-
-const industries = [
-  "Manufacturing",
-  "Financial Services",
-  "Real Estate",
-  "Technology",
-  "Hospitality",
-  "FMCG",
-  "Healthcare",
-  "Gems & Jewellery",
-  "Textiles",
 ];
 
 export default function AboutPage() {
@@ -78,7 +66,7 @@ export default function AboutPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
 
-      <SplitIntro eyebrow="Our Story" comment="Built from practice, not theory.">
+      <SplitIntro eyebrow="Our Story" comment="Built from practice, not theory">
         <p>
           Rajeev Kapoor &amp; Associates (RKA) is a Partnership Firm of Chartered
           Accountants having Offices in Noida and Delhi and Associates all over
@@ -108,7 +96,7 @@ export default function AboutPage() {
 
       <section className="pb-16 lg:pb-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-green-200 bg-gradient-to-br from-green-50 via-white to-slate-50 p-7 sm:p-10 shadow-xl">
+          <div className="rounded-3xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-slate-50 p-7 sm:p-10 shadow-xl">
             <div className="flex items-center gap-3">
               <span className="w-12 h-12 rounded-2xl bg-white text-accent shadow flex items-center justify-center text-xl">
                 <i className="fa-solid fa-building-columns" />
@@ -135,22 +123,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-
-            <div className="mt-8 pt-6 border-t border-green-100">
-              <p className="text-xs font-bold text-navy mb-3">
-                Industries we serve
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {industries.map((ind) => (
-                  <span
-                    key={ind}
-                    className="inline-flex items-center rounded-full bg-white border border-green-100 px-3 py-1 text-[11px] font-medium text-slate-700"
-                  >
-                    {ind}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>

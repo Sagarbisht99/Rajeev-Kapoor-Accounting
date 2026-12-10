@@ -3,8 +3,8 @@
     "siteName": "Rajeev Kapoor & Associates",
     "legalName": "Rajeev Kapoor & Associates",
     "logo": "/logo.png",
-    "tagline": "Chartered Accountants | Noida & Delhi",
-    "phone": "+91 9322949322",
+    "tagline": "Chartered Accountants",
+    "phone": "+91-9322-94-9322",
     "phoneLink": "tel:+919322949322",
     "whatsapp": "919322949322",
     "email": "rk.associates.ca@gmail.com",
@@ -127,9 +127,9 @@
       "cards": [
         {
           "icon": "fa-phone",
-          "color": "bg-green-100 text-accentdark",
+          "color": "bg-orange-100 text-accentdark",
           "title": "Call Us",
-          "value": "+91 9322949322",
+          "value": "+91-9322-94-9322",
           "note": "Mon–Sat, business hours"
         },
         {
@@ -141,7 +141,7 @@
         },
         {
           "icon": "fa-location-dot",
-          "color": "bg-emerald-100 text-emerald-600",
+          "color": "bg-amber-100 text-amber-600",
           "title": "Visit Us",
           "value": "Wave One, Noida",
           "note": "Sector-18, Noida-201301"
@@ -155,9 +155,9 @@
       "whyItems": [
         {
           "icon": "fa-user-tie",
-          "color": "bg-green-100 text-accentdark",
-          "title": "Experienced Professionals",
-          "text": "Led by CA Rajeev Kapoor, a member of ICAI since 2003, with decades of hands-on practice."
+          "color": "bg-orange-100 text-accentdark",
+          "title": "Since 2003",
+          "text": "Led by CA Rajeev Kapoor, a member of ICAI, with decades of hands-on practice."
         },
         {
           "icon": "fa-shield-halved",
@@ -167,7 +167,7 @@
         },
         {
           "icon": "fa-list-check",
-          "color": "bg-emerald-100 text-emerald-600",
+          "color": "bg-amber-100 text-amber-600",
           "title": "End-to-End Services",
           "text": "From business setup and compliances to audits and assessments — under one roof."
         }

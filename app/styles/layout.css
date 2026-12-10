@@ -21,7 +21,7 @@
     z-index: var(--z-progress);
     pointer-events: none;
     background: linear-gradient(90deg, var(--color-accent-light), var(--color-accent) 60%, var(--color-navy));
-    box-shadow: 0 1px 6px rgba(124, 179, 66, .45);
+    box-shadow: 0 1px 6px rgba(192, 82, 24, .45);
     transition: width .1s linear;
 }
 
@@ -63,8 +63,8 @@ body.is-scrolled nav.glass {
 .hang-swing:hover { animation-play-state: paused; }
 
 @keyframes hangGlow {
-    0%, 100% { box-shadow: 0 8px 22px -8px rgba(124, 179, 66, .75), 0 0 0 0 rgba(124, 179, 66, .35); }
-    50%      { box-shadow: 0 10px 26px -8px rgba(124, 179, 66, .9), 0 0 0 10px rgba(124, 179, 66, 0); }
+    0%, 100% { box-shadow: 0 8px 22px -8px rgba(192, 82, 24, .75), 0 0 0 0 rgba(192, 82, 24, .35); }
+    50%      { box-shadow: 0 10px 26px -8px rgba(192, 82, 24, .9), 0 0 0 10px rgba(192, 82, 24, 0); }
 }
 .hang-badge { animation: hangGlow 2.6s ease-out infinite; }
 
@@ -102,7 +102,7 @@ body.mobile-menu-open {
 .mobile-nav-link.is-active {
     color: var(--color-accent);
     font-weight: 700;
-    background: var(--color-green-50);
+    background: var(--color-orange-50);
 }
 
 /* ==========================================================================
@@ -154,8 +154,18 @@ body.mobile-menu-open {
     color: var(--color-accent);
     margin-left: 18px;
 }
-.bottom-ticker-item a { transition: color .25s ease; }
-.bottom-ticker-item a:hover { color: var(--color-accent-light); }
+.bottom-ticker-item a,
+.bottom-ticker-item button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: color .25s ease;
+}
+.bottom-ticker-item a:hover,
+.bottom-ticker-item button:hover { color: var(--color-accent-light); }
 
 /* ==========================================================================
    HEADER OFFERS STRIP — filled, clickable announcement bar above the topbar
@@ -176,8 +186,8 @@ body.mobile-menu-open {
     font-family: inherit;
     color: var(--color-white);
     background:
-        radial-gradient(circle at 12% 50%, rgba(124, 179, 66, .22), transparent 28%),
-        radial-gradient(circle at 88% 50%, rgba(124, 179, 66, .16), transparent 26%),
+        radial-gradient(circle at 12% 50%, rgba(192, 82, 24, .22), transparent 28%),
+        radial-gradient(circle at 88% 50%, rgba(192, 82, 24, .16), transparent 26%),
         linear-gradient(100deg, var(--color-navy) 0%, #0E2A4A 50%, #1B4A7A 100%);
 }
 
@@ -186,7 +196,7 @@ body.mobile-menu-open {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(105deg, transparent 25%, rgba(124, 179, 66, .18) 48%, transparent 70%);
+    background: linear-gradient(105deg, transparent 25%, rgba(192, 82, 24, .18) 48%, transparent 70%);
     transform: translateX(-100%);
     animation: offerStripShine 7s ease-in-out infinite;
 }
@@ -248,7 +258,7 @@ body.mobile-menu-open {
     flex-shrink: 0;
     border-radius: 999px;
     background: var(--color-accent);
-    box-shadow: 0 0 0 4px rgba(124, 179, 66, .18);
+    box-shadow: 0 0 0 4px rgba(192, 82, 24, .18);
     animation: offerStripPulse 1.8s ease-in-out infinite;
 }
 
@@ -289,7 +299,7 @@ body.mobile-menu-open {
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    border: 1px solid rgba(124, 179, 66, .7);
+    border: 1px solid rgba(192, 82, 24, .7);
     border-radius: 999px;
     color: var(--color-accent-light);
     font-size: 9px;

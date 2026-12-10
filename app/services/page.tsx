@@ -120,13 +120,13 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        image="/images/websetu/services-hero.jpg"
+        image="/images/services-hero.jpg"
         eyebrow="Our Services"
-        title="Services across Industries"
+        title="Services Across Industries"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 
-      <SplitIntro eyebrow="What We Do" comment="Solutions as per requirements.">
+      <SplitIntro eyebrow="What We Do" comment="Solutions as per requirements">
         <p>
           We offer a wide range of professional services tailored to your
           business needs — from setting up a business and managing operations
@@ -150,7 +150,7 @@ export default function ServicesPage() {
                 key={group.title}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300"
               >
-                <div className="w-12 h-12 rounded-xl bg-green-100 text-accent flex items-center justify-center text-xl">
+                <div className="w-12 h-12 rounded-xl bg-orange-100 text-accent flex items-center justify-center text-xl">
                   <i className={group.icon} />
                 </div>
                 <h2 className="mt-5 text-lg font-bold text-navy">
@@ -177,7 +177,7 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-start">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-md bg-green-50 border border-green-200 text-green-700 text-xs font-bold">
+              <span className="inline-block px-4 py-1.5 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold">
                 Business Assessment Services
               </span>
               <h2 className="mt-5 text-3xl sm:text-4xl font-bold text-navy leading-tight">
@@ -208,7 +208,7 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-green-200 bg-white p-7 sm:p-8 shadow-lg">
+            <div className="rounded-3xl border border-orange-200 bg-white p-7 sm:p-8 shadow-lg">
               <h3 className="text-lg font-bold text-navy">
                 What our assessments cover
               </h3>
@@ -223,7 +223,7 @@ export default function ServicesPage() {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-center gap-3 rounded-xl bg-green-50 border border-green-100 px-4 py-3"
+                    className="flex items-center gap-3 rounded-xl bg-orange-50 border border-orange-100 px-4 py-3"
                   >
                     <span className="w-9 h-9 rounded-lg bg-white text-accent flex items-center justify-center shadow-sm">
                       <i className={item.icon} />
@@ -239,12 +239,11 @@ export default function ServicesPage() {
                   Need a business assessment?
                 </p>
                 <p className="mt-1 text-xs text-slate-300 leading-5">
-                  Get an independent, confidential evaluation to support funding,
-                  partnerships, or growth decisions.
+                  Get an independent, confidential evaluation
                 </p>
                 <Link
                   href="/contact"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green-400 hover:underline"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-orange-400 hover:underline"
                 >
                   Talk to us <i className="fa-solid fa-arrow-right text-xs" />
                 </Link>

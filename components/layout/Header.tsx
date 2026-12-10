@@ -86,22 +86,22 @@ export default function Header() {
               <div className="flex items-center gap-4 sm:gap-6 min-w-0">
                 <a
                   href={identity.phoneLink}
-                  className="flex items-center gap-1.5 hover:text-emeraldbrand transition whitespace-nowrap"
+                  className="flex items-center gap-1.5 hover:text-orangebrand transition whitespace-nowrap"
                 >
-                  <i className="fa-solid fa-phone text-[10px] text-emeraldbrand" />
-                  <span>{identity.phone}</span>
+                  <i className="fa-solid fa-phone text-[10px] text-orangebrand" />
+                  <span className="text-amberbrand font-semibold">{identity.phone}</span>
                 </a>
                 <a
                   href={`mailto:${identity.email}`}
-                  className="flex items-center gap-1.5 hover:text-emeraldbrand transition min-w-0"
+                  className="flex items-center gap-1.5 hover:text-orangebrand transition min-w-0"
                 >
-                  <i className="fa-regular fa-envelope text-[10px] text-emeraldbrand shrink-0" />
+                  <i className="fa-regular fa-envelope text-[10px] text-orangebrand shrink-0" />
                   <span className="truncate">{identity.email}</span>
                 </a>
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <span className="flex items-center gap-1.5 min-w-0">
-                  <i className="fa-solid fa-location-dot text-[10px] text-emeraldbrand shrink-0" />
+                  <i className="fa-solid fa-location-dot text-[10px] text-orangebrand shrink-0" />
                   <span className="truncate">{identity.address}</span>
                 </span>
               </div>
@@ -111,13 +111,13 @@ export default function Header() {
 
         <nav className="glass border-b border-slate-200 shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4 h-20 py-4">
+            <div className="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4 h-16 py-2">
               <Link href="/" className="flex items-center justify-self-start min-w-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={identity.logo}
                   alt={`${identity.siteName} logo`}
-                  className="h-11 w-auto object-contain"
+                  className="h-9 w-auto object-contain"
                   width={225}
                   height={81}
                 />
@@ -132,8 +132,8 @@ export default function Header() {
                       href={item.href}
                       className={`nav-link whitespace-nowrap px-3 py-2 rounded-lg transition ${
                         active
-                          ? "is-active font-bold bg-green-50"
-                          : "text-slate-700 hover:text-accent hover:bg-green-50"
+                          ? "is-active font-bold bg-orange-50"
+                          : "text-slate-700 hover:text-accent hover:bg-orange-50"
                       }`}
                     >
                       {item.label}
@@ -182,7 +182,7 @@ export default function Header() {
                       onClick={() => setMobileOpen(false)}
                       className={`block px-3 py-3 rounded-lg text-sm font-semibold transition ${
                         active
-                          ? "bg-green-50 text-accent"
+                          ? "bg-orange-50 text-accent"
                           : "text-slate-700 hover:bg-slate-50"
                       }`}
                     >
@@ -205,7 +205,7 @@ export default function Header() {
         </nav>
       </div>
       {/* Spacer for fixed header */}
-      <div className="h-[116px]" aria-hidden="true" />
+      <div className="h-[100px]" aria-hidden="true" />
     </>
   );
 }

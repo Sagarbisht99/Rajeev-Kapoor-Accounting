@@ -47,11 +47,11 @@
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
     scrollbar-width: thin;
-    scrollbar-color: var(--color-accent-light) var(--color-green-50);
+    scrollbar-color: var(--color-accent-light) var(--color-orange-50);
 }
 .scroll-area::-webkit-scrollbar { width: 6px; }
 .scroll-area::-webkit-scrollbar-track {
-    background: var(--color-green-50);
+    background: var(--color-orange-50);
     border-radius: 999px;
 }
 .scroll-area::-webkit-scrollbar-thumb {

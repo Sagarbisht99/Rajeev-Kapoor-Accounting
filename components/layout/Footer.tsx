@@ -17,7 +17,9 @@ function BottomTicker() {
         <span className="contents" key={pass}>
           {tickerLinks.map((link) => (
             <span className="bottom-ticker-item" key={`${pass}-${link.label}`}>
-              <Link href={link.href}>{link.label}</Link>
+              <button type="button" data-open-enquiry-popup>
+                {link.label}
+              </button>
             </span>
           ))}
         </span>
@@ -73,7 +75,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="w-9 h-9 rounded-full border border-white/25 hover:bg-emeraldbrand hover:text-navy flex items-center justify-center transition"
+                    className="w-9 h-9 rounded-full border border-white/25 hover:bg-orangebrand hover:text-navy flex items-center justify-center transition"
                   >
                     <i className={social.icon} />
                   </a>
@@ -88,7 +90,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="hover:text-emeraldbrand transition"
+                      className="hover:text-orangebrand transition"
                     >
                       {link.label}
                     </Link>
@@ -101,20 +103,23 @@ export default function Footer() {
               <h4 className="text-white font-bold mb-4">Contact Us</h4>
               <ul className="mt-3 space-y-3 text-sm">
                 <li className="flex gap-2">
-                  <i className="fa-solid fa-location-dot mt-1 text-emeraldbrand shrink-0" />
+                  <i className="fa-solid fa-location-dot mt-1 text-orangebrand shrink-0" />
                   <span>{identity.address}</span>
                 </li>
                 <li className="flex gap-2">
-                  <i className="fa-solid fa-phone mt-1 text-emeraldbrand shrink-0" />
-                  <a href={identity.phoneLink} className="hover:text-emeraldbrand">
+                  <i className="fa-solid fa-phone mt-1 text-orangebrand shrink-0" />
+                  <a
+                    href={identity.phoneLink}
+                    className="text-white font-semibold hover:text-orangebrand"
+                  >
                     {identity.phone}
                   </a>
                 </li>
                 <li className="flex gap-2">
-                  <i className="fa-regular fa-envelope mt-1 text-emeraldbrand shrink-0" />
+                  <i className="fa-regular fa-envelope mt-1 text-orangebrand shrink-0" />
                   <a
                     href={`mailto:${identity.email}`}
-                    className="hover:text-emeraldbrand break-all"
+                    className="hover:text-orangebrand break-all"
                   >
                     {identity.email}
                   </a>

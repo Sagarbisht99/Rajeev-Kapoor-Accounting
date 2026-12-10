@@ -48,6 +48,9 @@ details[open] {
     border-color: var(--color-accent-light);
 }
 
+/* Home FAQ accordion */
+.faq-item[open] .faq-item__icon { transform: rotate(45deg); }
+
 /* Tailwind v4 defaults borders to currentColor; the original site relied on
    Tailwind v3's neutral-200 default border colour. */
 @layer base {

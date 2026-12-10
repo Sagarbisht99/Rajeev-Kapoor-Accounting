@@ -117,7 +117,7 @@ function isValid(field: FieldConfig, rawValue: string): boolean {
 }
 
 const inputBase =
-  "w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emeraldbrand/40 focus:border-emeraldbrand";
+  "w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orangebrand/40 focus:border-orangebrand";
 
 export default function InquiryForm({
   formId,
@@ -225,7 +225,7 @@ export default function InquiryForm({
   if (status === "success") {
     return (
       <div className="text-center py-3">
-        <div className="w-14 h-14 mx-auto rounded-full bg-green-100 text-accentdark flex items-center justify-center text-2xl">
+        <div className="w-14 h-14 mx-auto rounded-full bg-orange-100 text-accentdark flex items-center justify-center text-2xl">
           <i className="fa-solid fa-check" aria-hidden="true" />
         </div>
         <h3 className="mt-3 text-lg font-bold text-navy">{copy.successTitle}</h3>

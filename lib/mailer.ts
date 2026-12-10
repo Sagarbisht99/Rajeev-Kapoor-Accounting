@@ -105,7 +105,7 @@ function buildMessage(inquiry: Inquiry) {
   <body style="margin:0;padding:24px;background:#F5F8FC;font-family:Arial,Helvetica,sans-serif;color:#12355B;">
     <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #DCE7F1;border-radius:16px;overflow:hidden;">
       <div style="background:#12355B;padding:24px 28px;">
-        <p style="margin:0 0 6px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#8CC152;font-weight:700;">Rajeev Kapoor &amp; Associates</p>
+        <p style="margin:0 0 6px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#F7B267;font-weight:700;">Rajeev Kapoor &amp; Associates</p>
         <h1 style="margin:0;font-size:22px;line-height:1.3;color:#ffffff;">New enquiry received</h1>
       </div>
       <div style="padding:8px 28px 24px;">

@@ -6,28 +6,28 @@
 @import "./styles/components.css";
 
 /* RKA logo-led 60-30-10 palette (light mode)
-   60% white / blue-tinted neutrals · 30% logo navy · 10% logo green */
+   60% white / blue-tinted neutrals · 30% logo navy · 10% brand orange */
 @theme {
     /* 30% logo navy + secondary */
     --color-navy: #12355B;
     --color-slatebrand: #55708A;
-    --color-emeraldbrand: #7CB342;
+    --color-orangebrand: #F09A57;
 
-    /* 10% logo green accent */
-    --color-amberbrand: #8CC152;
-    --color-accent: #4C8527;
-    --color-accentlight: #7CB342;
-    --color-accentdark: #3A6820;
-    --color-green-50: #F2F9EA;
-    --color-green-100: #E4F2D2;
-    --color-green-200: #CBE6AC;
-    --color-green-300: #AAD37C;
-    --color-green-400: #8CC152;
-    --color-green-500: #6FAE3A;
-    --color-green-600: #5A8F2C;
-    --color-green-700: #467020;
-    --color-green-800: #375818;
-    --color-green-900: #2C4714;
+    /* 10% brand orange accent */
+    --color-amberbrand: #F7B267;
+    --color-accent: #C05218;
+    --color-accentlight: #F09A57;
+    --color-accentdark: #9C3F12;
+    --color-orange-50: #FFF4EC;
+    --color-orange-100: #FDE6D3;
+    --color-orange-200: #FACBAC;
+    --color-orange-300: #F5AA79;
+    --color-orange-400: #EF8547;
+    --color-orange-500: #E0661F;
+    --color-orange-600: #C05218;
+    --color-orange-700: #9C3F12;
+    --color-orange-800: #7C3212;
+    --color-orange-900: #642A11;
 
     /* 60% white + cool neutrals */
     --color-cream: #F5F8FC;

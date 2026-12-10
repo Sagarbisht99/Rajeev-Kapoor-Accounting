@@ -72,13 +72,13 @@ export default function WorkMissionPage() {
   return (
     <>
       <PageHero
-        image="/images/websetu/hero.jpg"
+        image="/images/work-mission-hero.jpg"
         eyebrow="Work Mission"
         title="Purpose-driven advisory and services"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Work Mission" }]}
       />
 
-      <SplitIntro eyebrow="Our Mission" comment="Client’s growth is our growth.">
+      <SplitIntro eyebrow="Our Mission" comment="Client’s growth is our growth">
         <p>
           We believe in the statement &ldquo;Client’s growth is our growth&rdquo;.
           We take pride in assisting our Clients in attaining their goals and
@@ -104,7 +104,7 @@ export default function WorkMissionPage() {
                 key={item.title}
                 className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition"
               >
-                <div className="w-12 h-12 rounded-xl bg-green-100 text-accent flex items-center justify-center text-xl">
+                <div className="w-12 h-12 rounded-xl bg-orange-100 text-accent flex items-center justify-center text-xl">
                   <i className={item.icon} />
                 </div>
                 <h2 className="mt-4 text-base font-bold text-navy">
